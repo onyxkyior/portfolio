@@ -548,7 +548,10 @@
       return (out && out.text || '').trim();
     } catch { return ''; }
   }
-  const NUDGE_AT = 5, LIMIT = 8;
+  const NUDGE_AT = 5, LIMIT = 8, CK = 'askJessicaCount', DAY = 864e5;
+  // Count questions across tabs and refreshes for 24 hours, so the limit can't be reset by reloading.
+  const used = () => { try { const c = JSON.parse(localStorage.getItem(CK) || 'null'); return c && Date.now() - c.t < DAY ? c.n : 0; } catch { return 0; } };
+  const bump = () => { try { const c = JSON.parse(localStorage.getItem(CK) || 'null'); const fresh = !c || Date.now() - c.t >= DAY; localStorage.setItem(CK, JSON.stringify({ n: (fresh ? 0 : c.n) + 1, t: fresh ? Date.now() : c.t })); } catch {} };
   const nudge = (text) => { const d = add('bot nudge', text); const a = document.createElement('a'); a.href = `mailto:${S.email}`; a.textContent = S.email; d.append(a); };
   const lock = () => {
     log.querySelector('.starters')?.remove();
@@ -558,6 +561,7 @@
     if (input.disabled) return;
     log.querySelector('.starters')?.remove();
     asked.add(q.toLowerCase());
+    bump();
     const qEl = add('me', q);
     const wait = add('bot pending', 'Thinking...');
     try {
@@ -574,7 +578,7 @@
     }
     wait.classList.remove('pending');
     save();
-    const n = history.filter((h) => h.role === 'user').length;
+    const n = Math.max(used(), history.filter((h) => h.role === 'user').length);
     if (n === NUDGE_AT) nudge(`You seem really interested! You might want to shoot ${N} an email: `);
     if (n >= LIMIT) { nudge(`That's the limit for questions this visit. ${N} would love to hear from you, so definitely send an email: `); lock(); return; }
     showSuggestions(false);
@@ -589,7 +593,7 @@
     }
     if (saved && saved.open) toggle(true);
   } catch {}
-  if (history.filter((h) => h.role === 'user').length >= LIMIT) { nudge(`That's the limit for questions this visit. Send ${N} an email: `); lock(); }
+  if (used() >= LIMIT || history.filter((h) => h.role === 'user').length >= LIMIT) { nudge(`That's the limit for questions this visit. Send ${N} an email: `); lock(); }
   else showSuggestions(!history.length);
   log.addEventListener('click', (e) => { if (e.target.matches('.starters button')) ask(e.target.textContent); });
   form.onsubmit = (e) => { e.preventDefault(); const q = input.value.trim(); if (q) { input.value = ''; ask(q); } };

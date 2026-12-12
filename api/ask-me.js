@@ -30,8 +30,8 @@ function fallback(q) {
 export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'POST only' });
   const ip = (req.headers['x-forwarded-for'] || '').split(',')[0] || 'x';
-  const now = Date.now(), recent = (hits.get(ip) || []).filter((t) => now - t < 3600e3);
-  if (recent.length >= 30) return res.status(429).json({ answer: 'That is a lot of questions. Please email Jessica at jogwuru@smu.edu.' });
+  const now = Date.now(), recent = (hits.get(ip) || []).filter((t) => now - t < 864e5);
+  if (recent.length >= 10) return res.status(429).json({ answer: "That's the limit for questions this visit. Jessica would love to hear from you: jogwuru@smu.edu" });
   hits.set(ip, [...recent, now]);
 
   const body = typeof req.body === 'string' ? JSON.parse(req.body || '{}') : (req.body || {});
