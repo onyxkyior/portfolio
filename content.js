@@ -8,16 +8,111 @@ window.SITE = {
   role: "MS Business Analytics student at SMU Cox",
   statement: "I start with a marketing question and use data to answer it.",
   timeZone: "America/Chicago",
-  // The "I'm probably..." line under your name. Times are Dallas time, 0 to 24 (8.5 = 8:30 AM, 18.5 = 6:30 PM).
-  // Each line: [from, to, weekday text, weekend text]
-  probably: [
-    [0, 6, "asleep, or still building something I should have saved for tomorrow", "asleep"],
-    [6, 8.5, "on my first coffee", "sleeping in"],
-    [8.5, 13.5, "at the Hegi Career Center, matching students with internships", "at a thrift store or on a trail"],
-    [13.5, 18.5, "building something new or studying", "painting or digging through vinyl"],
-    [18.5, 21.75, "in night class at SMU Cox", "out with friends"],
-    [21.75, 24, "deep in a Tableau dashboard", "watching anime"]
-  ],
+  // The "I'm probably..." line under your name, for each day. Dallas time, 0 to 24 (8.5 = 8:30 AM, 13.5 = 1:30 PM).
+  // Each line: [from, to, what you're probably doing]. Keep it to 2 or 3 words.
+  week: {
+    Mon: [
+      [0, 1, "still coding"],
+      [1, 7, "fast asleep"],
+      [7, 8.5, "sipping matcha"],
+      [8.5, 13.5, "running analytics at Hegi"],
+      [13.5, 14, "lunch break"],
+      [14, 15, "coding an AI tool"],
+      [15, 16, "at the gym"],
+      [16, 17, "meeting classmates"],
+      [17, 18, "finishing an assignment"],
+      [18, 22, "at SMU Cox"],
+      [22, 23, "cooking dinner"],
+      [23, 24, "watching Netflix"]
+    ],
+    Tue: [
+      [0, 1, "watching anime"],
+      [1, 7, "fast asleep"],
+      [7, 8.5, "making smoothies"],
+      [8.5, 13.5, "running analytics at Hegi"],
+      [13.5, 14, "lunch break"],
+      [14, 15, "hitting the books"],
+      [15, 16, "at the gym"],
+      [16, 17, "practicing a presentation"],
+      [17, 18, "meeting classmates"],
+      [18, 22, "at SMU Cox"],
+      [22, 23, "cooking dinner"],
+      [23, 24, "watching YouTube"]
+    ],
+    Wed: [
+      [0, 1, "debugging an app"],
+      [1, 7, "fast asleep"],
+      [7, 8.5, "sipping matcha"],
+      [8.5, 13.5, "running analytics at Hegi"],
+      [13.5, 14, "lunch break"],
+      [14, 15, "building a dashboard"],
+      [15, 16, "at the gym"],
+      [16, 17, "finishing an assignment"],
+      [17, 18, "practicing a presentation"],
+      [18, 22, "at SMU Cox"],
+      [22, 23, "cooking dinner"],
+      [23, 24, "watching Netflix"]
+    ],
+    Thu: [
+      [0, 1, "one more episode"],
+      [1, 7, "fast asleep"],
+      [7, 8.5, "making smoothies"],
+      [8.5, 13.5, "running analytics at Hegi"],
+      [13.5, 14, "lunch break"],
+      [14, 15, "hitting the books"],
+      [15, 16, "at the gym"],
+      [16, 17, "meeting classmates"],
+      [17, 18, "finishing an assignment"],
+      [18, 22, "at SMU Cox"],
+      [22, 23, "cooking dinner"],
+      [23, 24, "clearing my desk"]
+    ],
+    Fri: [
+      [0, 1, "watching gamers stream"],
+      [1, 7, "fast asleep"],
+      [7, 8.5, "sleeping in"],
+      [8.5, 10, "sleeping in"],
+      [10, 13.5, "at brunch"],
+      [13.5, 14, "watching a documentary"],
+      [14, 15, "out thrifting"],
+      [15, 16, "at the gym"],
+      [16, 17, "painting something"],
+      [17, 18, "digging through vinyl"],
+      [18, 22, "out with friends"],
+      [22, 23, "out with friends"],
+      [23, 24, "watching a podcast"]
+    ],
+    Sat: [
+      [0, 1, "out with friends"],
+      [1, 7, "fast asleep"],
+      [7, 8.5, "sleeping in"],
+      [8.5, 9, "sleeping in"],
+      [9, 13.5, "coding my apps"],
+      [13.5, 14, "comic book hunting"],
+      [14, 15, "out thrifting"],
+      [15, 16, "on a trail"],
+      [16, 17, "playing The Sims"],
+      [17, 18, "painting something"],
+      [18, 22, "watching anime"],
+      [22, 23, "watching gamers stream"],
+      [23, 24, "out with friends"]
+    ],
+    Sun: [
+      [0, 1, "at the movies"],
+      [1, 7, "fast asleep"],
+      [7, 8.5, "sleeping in"],
+      [8.5, 9, "sleeping in"],
+      [9, 13.5, "painting something"],
+      [13.5, 14, "watching a podcast"],
+      [14, 15, "digging through vinyl"],
+      [15, 16, "on a walk"],
+      [16, 17, "playing The Sims"],
+      [17, 18, "meal prepping"],
+      [18, 22, "watching anime"],
+      [22, 23, "at the movies"],
+      [23, 24, "at the movies"]
+    ]
+  },
   intro: "Marketer by instinct, analyst in training. Here's the work, filed neatly for once.",
   status: "Looking for full-time analyst roles in marketing, insights and strategy from summer 2027. Open to relocating",
   location: "Dallas, TX", // only used for the clock; the site does not say where you live
@@ -29,7 +124,7 @@ window.SITE = {
   // Pictures of each resume page, shown in the pop-up when someone clicks your name or Resume.
   resumeImages: ["images/resume-1.jpg"],
   // Words in the "probably" line that become links.
-  autoLinks: { "SMU Cox": "https://smu.edu/cox/msba", "Hegi Career Center": "https://www.smu.edu/provost/saes/academic-support/hegi-career-center" },
+  autoLinks: { "SMU Cox": "https://smu.edu/cox/msba", "Hegi": "https://www.smu.edu/provost/saes/academic-support/hegi-career-center" },
   // Your photo. It shows when visitors hover your name, and in About.
   photo: "images/me/headshot.jpg",
   // Suggested questions in the "Ask about Jessica" chat.

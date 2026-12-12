@@ -16,9 +16,9 @@
     const d = new Date(), tz = S.timeZone;
     const time = d.toLocaleTimeString('en-US', { timeZone: tz, hour: 'numeric', minute: '2-digit' });
     const p = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: tz, hour: 'numeric', minute: 'numeric', hourCycle: 'h23', weekday: 'short' }).formatToParts(d).map((x) => [x.type, x.value]));
-    const hour = (Number(p.hour) % 24) + Number(p.minute) / 60, weekend = p.weekday === 'Sat' || p.weekday === 'Sun';
-    const row = S.probably.find(([a, b]) => hour >= a && hour < b) || S.probably[0];
-    return { time, doing: weekend ? row[3] : row[2] };
+    const hour = (Number(p.hour) % 24) + Number(p.minute) / 60, day = (S.week || {})[p.weekday] || [];
+    const row = day.find(([a, b]) => hour >= a && hour < b) || day[0] || [0, 24, 'building something'];
+    return { time, doing: row[2] };
   }
   function tick() {
     const { time, doing } = nowParts();
