@@ -385,3 +385,5 @@ em { font-family:var(--serif); font-style:italic; font-weight:400; font-stretch:
 
 .msg.nudge { background:#fff4ef; border:1px solid #ffd3c2; }
 .msg.nudge a { color:var(--accent); font-weight:600; }
+
+.chat-form input:disabled, .chat-form button:disabled { opacity:.5; cursor:not-allowed; }

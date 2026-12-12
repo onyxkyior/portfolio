@@ -548,7 +548,14 @@
       return (out && out.text || '').trim();
     } catch { return ''; }
   }
+  const NUDGE_AT = 5, LIMIT = 8;
+  const nudge = (text) => { const d = add('bot nudge', text); const a = document.createElement('a'); a.href = `mailto:${S.email}`; a.textContent = S.email; d.append(a); };
+  const lock = () => {
+    log.querySelector('.starters')?.remove();
+    input.disabled = true; form.querySelector('button').disabled = true; input.placeholder = `Email ${N} to keep chatting`;
+  };
   async function ask(q) {
+    if (input.disabled) return;
     log.querySelector('.starters')?.remove();
     asked.add(q.toLowerCase());
     const qEl = add('me', q);
@@ -567,11 +574,9 @@
     }
     wait.classList.remove('pending');
     save();
-    // After 10 questions, nudge the visitor to reach out (once).
-    if (history.filter((h) => h.role === 'user').length === 10) {
-      const d = add('bot nudge', `You seem really interested! ${N} would love to hear from you. Send an email to `);
-      const a = document.createElement('a'); a.href = `mailto:${S.email}`; a.textContent = S.email; d.append(a, '.');
-    }
+    const n = history.filter((h) => h.role === 'user').length;
+    if (n === NUDGE_AT) nudge(`You seem really interested! You might want to shoot ${N} an email: `);
+    if (n >= LIMIT) { nudge(`That's the limit for questions this visit. ${N} would love to hear from you, so definitely send an email: `); lock(); return; }
     showSuggestions(false);
     // Keep the question and the start of its answer in view, not the bottom of the list.
     log.scrollTop += qEl.getBoundingClientRect().top - log.getBoundingClientRect().top - 10;
@@ -584,7 +589,8 @@
     }
     if (saved && saved.open) toggle(true);
   } catch {}
-  showSuggestions(!history.length);
+  if (history.filter((h) => h.role === 'user').length >= LIMIT) { nudge(`That's the limit for questions this visit. Send ${N} an email: `); lock(); }
+  else showSuggestions(!history.length);
   log.addEventListener('click', (e) => { if (e.target.matches('.starters button')) ask(e.target.textContent); });
   form.onsubmit = (e) => { e.preventDefault(); const q = input.value.trim(); if (q) { input.value = ''; ask(q); } };
 })();
