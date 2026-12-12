@@ -1,11 +1,12 @@
-// "Ask about me" chat. Answers only from knowledge.md.
-// Needs GEMINI_API_KEY in Vercel settings (free key from aistudio.google.com).
-// Without a key, or if Gemini fails, it falls back to quoting the closest lines from knowledge.md.
+// "Ask about me" chat. Answers only from knowledge.md, using Claude.
+// Needs ANTHROPIC_API_KEY in Vercel settings (Settings > Environment Variables). Never put the key in code.
+// Without a key, or if the API fails, it falls back to quoting the closest lines from knowledge.md.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import Anthropic from '@anthropic-ai/sdk';
 
 const KNOWLEDGE = readFileSync(join(process.cwd(), 'knowledge.md'), 'utf8');
-const MODEL = process.env.GEMINI_MODEL || 'gemini-flash-latest';
+const MODEL = process.env.CLAUDE_MODEL || 'claude-opus-5-5';
 const hits = new Map(); // simple per-visitor limit
 
 const RULES = `You are the assistant on Jessica Ogwuru's portfolio website. Visitors are usually recruiters and hiring managers.
@@ -38,27 +39,27 @@ export default async function handler(req, res) {
   const history = Array.isArray(body.history) ? body.history.slice(-6) : [];
   if (!question) return res.status(400).json({ error: 'Ask a question' });
 
-  const key = process.env.GEMINI_API_KEY;
-  if (!key) return res.json({ answer: fallback(question), mode: 'offline' });
+  if (!process.env.ANTHROPIC_API_KEY) return res.json({ answer: fallback(question), mode: 'offline' });
   try {
-    const contents = [...history.map((m) => ({ role: m.role === 'user' ? 'user' : 'model', parts: [{ text: String(m.text).slice(0, 1000) }] })),
-      { role: 'user', parts: [{ text: question }] }];
-    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`, {
-      method: 'POST',
-      headers: { 'content-type': 'application/json', 'x-goog-api-key': key },
-      body: JSON.stringify({
-        systemInstruction: { parts: [{ text: `${RULES}\n\nKNOWLEDGE:\n${KNOWLEDGE}` }] },
-        contents,
-        generationConfig: { maxOutputTokens: 400, temperature: 0.3 }
-      })
+    const client = new Anthropic();
+    const messages = [...history.map((m) => ({ role: m.role === 'user' ? 'user' : 'assistant', content: String(m.text).slice(0, 1000) })),
+      { role: 'user', content: question }];
+    while (messages.length && messages[0].role !== 'user') messages.shift();
+    const r = await client.beta.messages.create({
+      model: MODEL,
+      max_tokens: 2000,
+      betas: ['server-side-fallback-2026-07-01'],
+      fallbacks: 'default',
+      output_config: { effort: 'low' },
+      system: [{ type: 'text', text: `${RULES}\n\nKNOWLEDGE:\n${KNOWLEDGE}`, cache_control: { type: 'ephemeral' } }],
+      messages
     });
-    if (!r.ok) throw new Error(`Gemini ${r.status}`);
-    const data = await r.json();
-    const answer = data.candidates?.[0]?.content?.parts?.map((p) => p.text).join('').trim();
+    if (r.stop_reason === 'refusal') throw new Error('refusal');
+    const answer = r.content.filter((blk) => blk.type === 'text').map((blk) => blk.text).join('').trim();
     if (!answer) throw new Error('empty');
     return res.json({ answer: answer.replace(/\s*[—–]\s*/g, ', '), mode: 'ai' });
   } catch (e) {
-    console.error(e.message);
+    if (e instanceof Anthropic.APIError) console.error(`Claude API ${e.status}:`, e.message); else console.error(e.message);
     return res.json({ answer: fallback(question), mode: 'offline' });
   }
 }

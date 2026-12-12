@@ -360,7 +360,7 @@ window.SITE = {
 
   skills: {
     "Analytics": ["SQL", "Python", "R", "Tableau", "Power BI", "Alteryx", "Advanced Excel", "Qualtrics", "Google Analytics"],
-    "AI & automation": ["Multi-agent systems (My Brain routes work across Gemini, Claude and OpenAI)", "AI agents and automation workflows", "AI apps on the Gemini API (the Ask about Jessica chat)", "AI matching (Hegi Match)", "semantic search with embeddings", "training and running models on my own GPU", "AI-checked data pipelines (Alteryx)"],
+    "AI & automation": ["Multi-agent systems (My Brain routes work across Gemini, Claude and OpenAI)", "AI agents and automation workflows", "AI apps on the Claude API (the Ask about Jessica chat)", "AI matching (Hegi Match)", "semantic search with embeddings", "training and running models on my own GPU", "AI-checked data pipelines (Alteryx)"],
     "Build": ["MySQL", "Streamlit", "JavaScript", "HTML/CSS", "Salesforce", "HubSpot"],
     "Design": ["Figma", "Canva", "UX/UI", "WordPress", "Shopify"]
   },

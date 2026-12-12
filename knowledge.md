@@ -19,7 +19,7 @@ The chat answers ONLY from this file. Add a line here and the chat knows it.
 ## Skills
 - Analytics: SQL, Python, R, Tableau, Power BI, Alteryx, Advanced Excel, Qualtrics, Google Analytics.
 - Building: MySQL, Streamlit, JavaScript, HTML/CSS, Salesforce, HubSpot, SAP CAR and S/4HANA, AI-assisted development and automated testing.
-- AI & automation: Jessica builds with AI rather than just chatting with it. She builds multi-agent systems (her My Brain app routes work across Gemini, Claude and OpenAI and keeps working if one plan lapses), AI agents and automation workflows, AI apps on the Gemini API (the "Ask about Jessica" chat on this site), AI matching (Hegi Match), and semantic search with embeddings. She trains and runs models on her own GPU, and used AI to check her Alteryx data pipeline for the American Airlines project.
+- AI & automation: Jessica builds with AI rather than just chatting with it. She builds multi-agent systems (her My Brain app routes work across Gemini, Claude and OpenAI and keeps working if one plan lapses), AI agents and automation workflows, AI apps on the Claude API (the "Ask about Jessica" chat on this site), AI matching (Hegi Match), and semantic search with embeddings. She trains and runs models on her own GPU, and used AI to check her Alteryx data pipeline for the American Airlines project.
 - Design: Figma, Canva, UX/UI, WordPress, Shopify.
 - Certifications: Google Analytics, Microsoft Office Specialist, HubSpot Inbound Marketing, Euromonitor Passport Market Research, HTML & Web Development. In progress: Google Project Management (toward the PMP), HubSpot Reporting, Qualtrics XM Fundamentals training.
 - Licenses: Texas General Lines Agent (Life, Accident, Health & HMO).
