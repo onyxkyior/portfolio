@@ -41,7 +41,7 @@
   // ---------- finished work: folders ----------
   const sheet = $('sheet'), sheetIn = $('sheet-in');
   const open = (html, cls = '') => { sheet.className = `sheet ${cls}`; sheetIn.innerHTML = html; if (!sheet.open) sheet.showModal(); sheet.scrollTop = 0; };
-  sheet.addEventListener('click', (e) => { if (e.target === sheet || e.target.closest('.x')) sheet.close(); });
+  sheet.addEventListener('click', (e) => { if (e.target === sheet || e.target.closest('.x') || e.target.closest('a[href^="#"]')) sheet.close(); });
 
   $('work-intro').innerHTML = `<b>${esc(S.intro)}</b><small>Open a folder to see the work inside.</small>`;
   const inFolder = (f) => S.work.filter((p) => p.category === f.name);
@@ -453,9 +453,11 @@
   }
 
   const spots = [.09, .27, .73, .91, .44, .57];
+  // Phones get a zoomed-out bin: smaller balls (the can shrinks in CSS, and the physics scale with it).
+  const binScale = ($('bin-stage')?.offsetWidth || 1000) < 640 ? 0.6 : 1;
   const binItems = [
-    ...S.ideas.map((d, i) => ({ src: d.ball || ballSrc(S.scraps[i]), r: S.ideas.length > 4 ? 64 : 70, label: d.label || d.title, at: spots[i % spots.length], open() { openIdea(d, this.el, this.a); } })),
-    ...S.scraps.slice(0, 9).map((n, i) => ({ src: ballSrc(n), r: 34 + (i % 3) * 5, inBin: i < 7, at: i >= 7 ? [.42, .6][i - 7] : null }))
+    ...S.ideas.map((d, i) => ({ src: d.ball || ballSrc(S.scraps[i]), r: (S.ideas.length > 4 ? 64 : 70) * binScale, label: d.label || d.title, at: spots[i % spots.length], open() { openIdea(d, this.el, this.a); } })),
+    ...S.scraps.slice(0, 9).map((n, i) => ({ src: ballSrc(n), r: (34 + (i % 3) * 5) * binScale, inBin: i < 7, at: i >= 7 ? [.42, .6][i - 7] : null }))
   ];
   pit($('bin-stage'), binItems, { bin: $('bin'), notes: S.binNotes || [] });
 })();

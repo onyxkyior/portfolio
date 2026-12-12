@@ -387,3 +387,14 @@ em { font-family:var(--serif); font-style:italic; font-weight:400; font-stretch:
 .msg.nudge a { color:var(--accent); font-weight:600; }
 
 .chat-form input:disabled, .chat-form button:disabled { opacity:.5; cursor:not-allowed; }
+
+/* six folders: 3 over 3 */
+@media (min-width: 981px) { .folders:has(> .folder:nth-child(6)) .folder:nth-child(n) { grid-column:span 2; } }
+
+/* phones: zoomed-out bin */
+@media (max-width: 640px) {
+  .stage { height:400px; }
+  .bin { width:150px; height:173px; bottom:18px; }
+  .ball .tag { font-size:.85rem; }
+  .hint { font-size:1.05rem; left:20px; top:16px; }
+}
