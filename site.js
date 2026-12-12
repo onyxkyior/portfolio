@@ -564,6 +564,11 @@
     }
     wait.classList.remove('pending');
     save();
+    // After 10 questions, nudge the visitor to reach out (once).
+    if (history.filter((h) => h.role === 'user').length === 10) {
+      const d = add('bot nudge', `You seem really interested! ${N} would love to hear from you. Send an email to `);
+      const a = document.createElement('a'); a.href = `mailto:${S.email}`; a.textContent = S.email; d.append(a, '.');
+    }
     showSuggestions(false);
   }
   // Keep the conversation if the page reloads (for example when a new version is published).

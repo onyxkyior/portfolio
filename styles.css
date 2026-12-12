@@ -382,3 +382,6 @@ em { font-family:var(--serif); font-style:italic; font-weight:400; font-stretch:
 .vol-head p, .vol-1 .vol-head p { font-family:var(--sans); font-size:1.05rem; line-height:1.6; color:var(--ink); transform:none; }
 .onyx-head .motto { font-family:var(--sans); font-size:1rem; line-height:1.6; color:var(--ink); transform:none; }
 .onyx-head .motto a { color:var(--ink); }
+
+.msg.nudge { background:#fff4ef; border:1px solid #ffd3c2; }
+.msg.nudge a { color:var(--accent); font-weight:600; }
