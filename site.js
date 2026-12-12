@@ -528,7 +528,10 @@
     const stop = new Set(['what', 'is', 'the', 'a', 'an', 'does', 'do', 'did', 'jessica', 'her', 'she', 'they', 'their', 'of', 'in', 'on', 'for', 'to', 'and', 'how', 'with', 'about', 'me', 'can', 'you', 'has', 'have', 'most', 'are', 'was', 'where', 'does', 'did', 'know', 'now']);
     const scored = facts.map((x) => ({ x, s: words.filter((w) => w.length > 1 && !stop.has(w) && hit(x.keys, w)).length })).filter((r) => r.s).sort((a, b) => b.s - a.s);
     if (!scored.length) return `I don't have that one. ${S.firstName} would be happy to answer: ${S.email}.`;
-    return scored.slice(0, scored[1] && scored[1].s === scored[0].s ? 2 : 1).map((r) => r.x.text).join(' ');
+    const t = scored[0].x.text;
+    if (t.length <= 260) return t;
+    const cut = t.slice(0, 260), dot = cut.lastIndexOf('. ');
+    return dot > 80 ? cut.slice(0, dot + 1) : cut.slice(0, cut.lastIndexOf(', ')) + ', and more.';
   };
   let kb = null;
   async function claudeAnswer(q, wait) {
@@ -537,7 +540,7 @@
       const sample = await Promise.race([window.claude.use('sample'), new Promise((r) => setTimeout(() => r(null), 8000))]);
       if (!sample) return '';
       if (kb === null) kb = await fetch('knowledge.md').then((r) => (r.ok ? r.text() : '')).catch(() => '');
-      const sys = `You answer recruiters' questions about ${S.firstName} on her portfolio site. Use only the facts below. Infer sensibly from them (for example, if asked whether she knows a tool listed in her skills, say yes and where she used it). Use her name, not pronouns. Never say she is or was an analyst; she is an MSBA student and graduate assistant preparing for analyst roles. Never give a phone number. Plain, friendly, 1 to 4 sentences, no em dashes, no emojis, no markdown. If the facts don't cover it, say so and give her email ${S.email}.\n\nFACTS:\n${kb}\n\nSITE STATUS: ${S.status}`;
+      const sys = `You answer recruiters' questions about ${S.firstName} on her portfolio site. Use only the facts below. Infer sensibly from them (for example, if asked whether she knows a tool listed in her skills, say yes and where she used it). Use her name, not pronouns. Never say she is or was an analyst; she is an MSBA student and graduate assistant preparing for analyst roles. Never give a phone number. Plain and friendly. Keep it short: 1 or 2 sentences, under 45 words, the key point only; no em dashes, no emojis, no markdown. If the facts don't cover it, say so and give her email ${S.email}.\n\nFACTS:\n${kb}\n\nSITE STATUS: ${S.status}`;
       const msgs = [{ role: 'user', content: sys + '\n\nFirst question follows.' }, { role: 'assistant', content: 'Understood.' }];
       history.slice(-8).forEach((h) => msgs.push({ role: h.role === 'user' ? 'user' : 'assistant', content: h.text }));
       msgs.push({ role: 'user', content: q });
@@ -548,7 +551,7 @@
   async function ask(q) {
     log.querySelector('.starters')?.remove();
     asked.add(q.toLowerCase());
-    add('me', q);
+    const qEl = add('me', q);
     const wait = add('bot pending', 'Thinking...');
     try {
       const r = await fetch('/api/ask-me', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ question: q, history }) });
@@ -570,6 +573,8 @@
       const a = document.createElement('a'); a.href = `mailto:${S.email}`; a.textContent = S.email; d.append(a, '.');
     }
     showSuggestions(false);
+    // Keep the question and the start of its answer in view, not the bottom of the list.
+    log.scrollTop += qEl.getBoundingClientRect().top - log.getBoundingClientRect().top - 10;
   }
   // Keep the conversation if the page reloads (for example when a new version is published).
   try {
