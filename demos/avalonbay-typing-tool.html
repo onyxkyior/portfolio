@@ -1,0 +1,77 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AvalonBay | Find your renter segment</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f4f2ed;color:#172b4a;font-family:Arial,Helvetica,sans-serif;line-height:1.5}
+header{background:#172b4a;color:white;padding:24px max(6vw,20px);display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{font-size:27px;font-weight:700;letter-spacing:-1px}.brand small{display:block;font-size:9px;letter-spacing:3px;font-weight:400}.tag{font-size:11px;text-transform:uppercase;letter-spacing:2px;color:#e6cf9f}
+main{max-width:960px;margin:0 auto;padding:36px 20px 60px}.intro{max-width:740px;margin-bottom:24px}.eyebrow{font-size:11px;color:#52766f;font-weight:bold;letter-spacing:2px;text-transform:uppercase}
+h1{font-family:Georgia,serif;font-size:clamp(32px,5vw,50px);font-weight:normal;line-height:1.1;margin:12px 0}p{margin:6px 0 14px}.muted{color:#586570;font-size:14px}
+.progress{height:5px;background:#d9ddd9;border-radius:6px;overflow:hidden;margin:10px 0 24px}.progress span{display:block;height:100%;background:#52766f;transition:width .2s}
+.questions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}fieldset{scroll-margin-top:16px;min-width:0;margin:0;padding:20px;background:white;border:1px solid #deddd6;border-radius:12px}fieldset.missing{border-color:#b4472f;box-shadow:0 0 0 2px #f3d9d2}
+legend{padding:0 8px;background:#f4f2ed;border-radius:5px;font-weight:bold;font-size:12px;color:#52766f;letter-spacing:1px}fieldset h3{margin:0 0 13px;font-size:18px;line-height:1.3}
+.option{display:flex;align-items:center;gap:10px;cursor:pointer;border:1px solid #e0e4e1;border-radius:7px;padding:10px 12px;margin-top:8px;font-size:14px}.option:has(input:checked){background:#edf3ef;border-color:#52766f}.option input{accent-color:#426e61;width:18px;height:18px;flex-shrink:0}
+.fieldmsg{display:none;color:#9c3b25;font-size:13px;font-weight:bold;margin:8px 0 0}fieldset.missing .fieldmsg{display:block}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:20px}.btn{border:none;border-radius:7px;font-weight:bold;padding:13px 22px;cursor:pointer;background:#172b4a;color:white;font-size:15px}.btn:focus-visible,.option:has(input:focus-visible){outline:3px solid #e6cf9f;outline-offset:2px}.secondary{background:transparent;color:#172b4a;border:1px solid #aab1b4}
+#formmsg{color:#9c3b25;font-weight:bold;font-size:14px;margin:12px 0 0;min-height:1px}
+.result{background:#172b4a;color:white;border-radius:12px;padding:34px 34px 30px;margin-top:26px;scroll-margin-top:16px}.result:focus{outline:3px solid #e6cf9f;outline-offset:3px}
+.result .eyebrow{color:#e6cf9f;font-size:13px}.result h2{font-family:Georgia,serif;font-weight:normal;font-size:clamp(40px,7vw,64px);line-height:1.05;margin:10px 0 14px}.result p.why{font-size:clamp(17px,2.2vw,21px);max-width:680px;margin:0 0 22px;color:#eef1f6}
+.result .btn{background:white;color:#172b4a}.result .fine{font-size:12px;color:#c3cbd8;margin:18px 0 0}
+details{margin-top:28px;border-top:1px solid #d1d4d0;padding:16px 0;color:#56616d;font-size:13px}summary{cursor:pointer;font-weight:bold}table{width:100%;border-collapse:collapse;margin:10px 0}th,td{text-align:left;border-bottom:1px solid #ddd;padding:6px}
+footer{font-size:12px;color:#646d75;padding:0 20px 28px;text-align:center}[hidden]{display:none!important}
+@media(max-width:640px){.questions{grid-template-columns:1fr}header{padding:18px}.tag{display:none}main{padding-top:24px}.result{padding:26px 22px}}
+@media(prefers-reduced-motion:reduce){.progress span{transition:none}}
+</style></head><body><div style="background:#fff8e1;color:#5c4400;font:14px/1.5 system-ui,sans-serif;padding:10px 16px;text-align:center;border-bottom:1px solid #e8d9a8">Student class project by Jessica Ogwuru (SMU Cox, Fall 2026), built on a 2013 survey dataset. Not affiliated with or endorsed by AvalonBay Communities. <a href="../index.html" style="color:#5c4400">Back to portfolio</a></div>
+<header><div class="brand">AvalonBay<small>COMMUNITIES</small></div><div class="tag">One-bedroom renter segments · Concept demonstration</div></header>
+<main>
+<section class="intro"><h1>Find your renter segment</h1><p>Answer four short questions: one about your rent budget and three about apartment features.</p><p class="muted" id="qcount">4 questions · about one minute · no personal information required</p></section>
+<div id="count" class="muted" aria-live="polite">0 of 4 answered</div><div class="progress" aria-hidden="true"><span id="bar" style="width:0%"></span></div>
+<form id="quiz" novalidate><div class="questions" id="questions"></div>
+<p id="formmsg" role="alert"></p>
+<div class="actions"><button class="btn" id="submit" type="submit">Find my fit</button><button class="btn secondary" type="reset" id="reset">Reset</button></div></form>
+<section class="result" id="result" tabindex="-1" aria-labelledby="segname" hidden>
+<div class="eyebrow">Your renter segment</div>
+<h2 id="segname"></h2>
+<p class="why" id="segwhy"></p>
+<button class="btn" id="review" type="button">Review my answers</button>
+<p class="fine">Every available home stays open to browse, and pricing does not depend on your result.</p>
+</section>
+<details><summary>About this tool</summary><p>Four questions: your maximum monthly rent budget and your preferred balcony, kitchen counter space and den. Your answers place you in one of three renter segments. Responses stay in your browser and are not stored.</p></details>
+</main><footer>Student consulting concept · AvalonBay one-bedroom segmentation · 2026</footer>
+<script>
+const assignments=[2,2,2,0,0,0,2,2,2,2,2,1,2,2,2,0,0,0,2,2,2,0,0,1,2,2,2,2,0,0,2,2,2,2,2,2,2,2,2,0,0,0,2,2,2,0,0,1,2,2,2,0,0,0,2,2,2,2,2,1,2,2,2,0,0,0,2,2,0,0,0,1,2,2,2,0,0,0,2,2,2,2,2,1,2,2,2,0,0,0,2,0,0,0,0,1,2,2,2,0,0,0,2,2,2,2,2,1,2,2,2,0,0,0,2,2,0,0,0,1,2,2,2,0,0,0,2,2,2,2,0,1,2,2,2,0,0,0,2,0,0,0,0,1,2,2,2,0,0,0,2,2,2,2,2,1,2,2,2,0,0,0,2,0,0,0,0,1,2,2,2,0,0,0,2,2,2,2,2,1,2,2,2,0,0,0,2,2,0,0,0,1];
+const questions=[{"f": "B", "title": "What is the most you would budget per month for rent?", "options": [[0, "Under $1,250"], [1, "$1,250 to $1,499"], [2, "$1,500 to $1,749"], [3, "$1,750 to $1,999"], [4, "$2,000 to $2,249"], [5, "$2,250 to $2,499"], [6, "$2,500 to $2,999"], [7, "$3,000 or more"]]}, {"f": "F10", "title": "Which balcony do you prefer most?", "options": [[1, "No balcony"], [2, "Juliet balcony"], [3, "Regular balcony (fits a table and two chairs)"], [4, "Oversized balcony"]]}, {"f": "F15", "title": "Which kitchen cabinet and counter space do you prefer most?", "options": [[1, "Regular"], [2, "Oversized"]]}, {"f": "F23", "title": "Which den or work area do you prefer most?", "options": [[1, "No den"], [2, "Small den, open to the adjacent space"], [3, "Medium den, a separate space with a door"]]}];
+const N=questions.length;
+const segments=[
+ {name:'Selective Upgraders',why:'You tend to value extra counter space and kitchen storage for everyday use.'},
+ {name:'Space Maximizers',why:'You tend to want more room throughout your home, such as a large balcony, a separate den or work area, and a large coat closet.'},
+ {name:'Practical Standard',why:'You tend to prefer a practical, standard-size layout over extras such as an oversized balcony or a separate den.'}];
+function classify(a){
+ let index=0;
+ for(const question of questions){
+  const pos=question.options.findIndex(o=>o[0]===a[question.f]);
+  if(pos<0)return null;
+  index=index*question.options.length+pos;
+ }
+ return assignments[index];
+}
+const qbox=document.getElementById('questions'),form=document.getElementById('quiz'),result=document.getElementById('result'),submit=document.getElementById('submit'),msg=document.getElementById('formmsg');
+questions.forEach((q,i)=>{const fs=document.createElement('fieldset');fs.id='q'+q.f;fs.dataset.f=q.f;fs.setAttribute('aria-describedby','m'+q.f);
+ fs.innerHTML=`<legend>QUESTION ${i+1} OF ${N}</legend><h3>${q.title}</h3>`;
+ q.options.forEach(([v,label])=>{const l=document.createElement('label');l.className='option';l.innerHTML=`<input type="radio" name="f${q.f}" value="${v}"><span>${label}</span>`;fs.appendChild(l)});
+ const m=document.createElement('p');m.className='fieldmsg';m.id='m'+q.f;m.textContent='Please choose one option for this question.';fs.appendChild(m);qbox.appendChild(fs)});
+document.getElementById('qcount').textContent=`${N} questions · about one minute · no personal information required`;
+function answers(){const d=new FormData(form),a={};questions.forEach(q=>{if(d.has('f'+q.f))a[q.f]=Number(d.get('f'+q.f))});return a}
+function update(){const n=Object.keys(answers()).length;document.getElementById('count').textContent=`${n} of ${N} answered`;document.getElementById('bar').style.width=`${n/N*100}%`;
+ document.querySelectorAll('fieldset.missing').forEach(fs=>{if(form.querySelector(`input[name=f${fs.dataset.f}]:checked`))fs.classList.remove('missing')});
+ if(!document.querySelector('fieldset.missing'))msg.textContent='';
+ if(!result.hidden){result.hidden=true;submit.textContent='Update my result'}}
+form.addEventListener('change',update);
+form.addEventListener('reset',()=>setTimeout(()=>{document.querySelectorAll('fieldset.missing').forEach(f=>f.classList.remove('missing'));msg.textContent='';result.hidden=true;submit.textContent='Find my fit';update()},0));
+form.addEventListener('submit',e=>{e.preventDefault();const a=answers();const miss=questions.filter(q=>a[q.f]===undefined);
+ document.querySelectorAll('fieldset').forEach(fs=>fs.classList.toggle('missing',miss.some(q=>q.f===fs.dataset.f)));
+ if(miss.length){msg.textContent=`Please answer ${miss.length===1?'question':'questions'} ${miss.map(q=>questions.indexOf(q)+1).join(', ')} to see your segment.`;
+  const first=document.querySelector(`#q${miss[0].f} input`);first.focus();document.getElementById('q'+miss[0].f).scrollIntoView({block:'center'});return}
+ const s=classify(a);if(s===null){msg.textContent='Something went wrong reading your answers. Please check each question and try again.';return}
+ msg.textContent='';document.getElementById('segname').textContent=segments[s].name;document.getElementById('segwhy').textContent=segments[s].why;
+ result.dataset.segment=segments[s].name;result.hidden=false;result.scrollIntoView({block:'start'});result.focus({preventScroll:true})});
+document.getElementById('review').addEventListener('click',()=>{const fs=document.getElementById('q'+questions[0].f);fs.scrollIntoView({block:'start'});
+ const checked=fs.querySelector('input:checked')||fs.querySelector('input');checked.focus({preventScroll:true});submit.textContent='Update my result'});
+update();
+</script></body></html>

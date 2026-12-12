@@ -1,0 +1,385 @@
+// This is the only file you need to edit.
+// Change the text between the quotes and save. Anything still in [brackets] is hidden until you fill it in.
+
+window.SITE = {
+  name: "Jessica Ogwuru",
+  firstName: "Jessica",
+  whatIDo: "a marketer training to be an analyst",
+  role: "MS Business Analytics student at SMU Cox",
+  statement: "I start with a marketing question and use data to answer it.",
+  timeZone: "America/Chicago",
+  // The "I'm probably..." line under your name. Times are Dallas time, 0 to 24 (8.5 = 8:30 AM, 18.5 = 6:30 PM).
+  // Each line: [from, to, weekday text, weekend text]
+  probably: [
+    [0, 6, "asleep, or still building something I should have saved for tomorrow", "asleep"],
+    [6, 8.5, "on my first coffee", "sleeping in"],
+    [8.5, 13.5, "at the Hegi Career Center, matching students with internships", "at a thrift store or on a trail"],
+    [13.5, 18.5, "building something new or studying", "painting or digging through vinyl"],
+    [18.5, 21.75, "in night class at SMU Cox", "out with friends"],
+    [21.75, 24, "deep in a Tableau dashboard", "watching anime"]
+  ],
+  intro: "Marketer by instinct, analyst in training. Here's the work, filed neatly for once.",
+  status: "Looking for full-time analyst roles in marketing, insights and strategy from summer 2027. Open to relocating",
+  location: "Dallas, TX", // only used for the clock; the site does not say where you live
+  email: "jogwuru@smu.edu",
+  linkedin: "https://www.linkedin.com/in/jessica-ogwuru/",
+  github: "https://github.com/onyxkyior",
+  tableau: "[Tableau Public profile link]",
+  resumePdf: "resume.pdf",
+  // Pictures of each resume page, shown in the pop-up when someone clicks your name or Resume.
+  resumeImages: ["images/resume-1.jpg"],
+  // Words in the "probably" line that become links.
+  autoLinks: { "SMU Cox": "https://smu.edu/cox/msba", "Hegi Career Center": "https://www.smu.edu/provost/saes/academic-support/hegi-career-center" },
+  // Your photo. It shows when visitors hover your name, and in About.
+  photo: "images/me/headshot.jpg",
+  // Suggested questions in the "Ask about Jessica" chat.
+  chatStarters: ["What is Jessica looking for?", "What did Jessica own on the AvalonBay project?", "What tools does Jessica use most?", "What is Studio Onyx?"],
+
+  // One folder per category. "category" on each project must match a folder name.
+  folders: [
+    { name: "Consumer Insights & Marketing", short: "Consumer Insights", color: "#43b8f5" },
+    { name: "Analytics & Product Innovation", short: "Analytics & Product", color: "#ffc93c" },
+    { name: "Business Strategy & Consulting", short: "Strategy & Consulting", color: "#36c97c" },
+    { name: "Certifications", short: "Certifications", color: "#e85d75",
+      note: "In progress: Google Project Management (toward the PMP), HubSpot Reporting, and Qualtrics XM Fundamentals training." },
+    { name: "Studio Onyx", short: "Studio Onyx", color: "#1c1c1c", goTo: "#studio", peek: ["images/onyx/black-joy.png", "images/onyx/mandys-beauty.png", "images/onyx/tn-logo.png"] }
+  ],
+
+  // Your main projects, in the order shown. The first one gets the big featured spot.
+  // role: what YOU did on a team project. linkLabel: the button text.
+  // stat: one short result shown big on the card (a number a recruiter sees first).
+  work: [
+    {
+      "title": "AvalonBay: Who Wants a Better One-Bedroom?",
+      "stat": "3,140 renters, 3 segments, 1 plan",
+      "shows": "Customer segmentation, survey analysis, pricing test design",
+      "color": "#e9d9b6",
+    "category": "Consumer Insights & Marketing",
+      "tools": [
+        "Latent class analysis",
+        "R",
+        "Market segmentation",
+        "Naive Bayes",
+        "Product strategy"
+      ],
+      "problem": "Which one-bedroom renters should AvalonBay target, and what should it build for them? Data: 3,140 renters surveyed on 17 apartment design choices.",
+      "did": "Narrowed 17 design features to the 7 that best separate renters (Cramer's V), compared 2 to 5 segment models, and chose 3 on BIC and stability. Built a 4-question typing tool that places a new renter in a segment.",
+      "result": "Three segments: Selective Upgraders (49%), Space Maximizers (32%) and Practical Standard (19%). 81% of renters fall in the two priority segments, so the strategy is one enhanced apartment, Avalon Enhanced Living, marketed two ways: kitchen and storage for Selective Upgraders, the enclosed den and balcony for Space Maximizers. A controlled test of $0, $50 and $100 monthly premiums measures lease conversion, days to lease and concessions. Starting inventory hypothesis: 80% enhanced, 20% standard. At $50 a month and 95% occupancy, every 100 enhanced units add about $57K in annual gross rent, before construction costs. The plan is Validate, Test, then Pilot, each step earning the next. The typing tool was right for 75.8% of 628 holdout renters.",
+      "role": "Owned the strategy section (slides 20 to 25: what AvalonBay should build, how to market it, cost and inventory, the Validate, Test, Pilot plan and the executive ask) and built the 4-question renter typing tool. Team of 4.",
+      "image": "images/avalonbay.jpg",
+      "gallery": ["images/avalonbay-slide-21.jpg", "images/avalonbay-slide-22.jpg", "images/avalonbay-slide-23.jpg", "images/avalonbay-slide-24.jpg", "images/avalonbay-slide-25.jpg"],
+      "galleryStyle": "slides",
+      "link": "demos/avalonbay-typing-tool.html",
+      "linkLabel": "Try the typing tool",
+      "embed": ""
+    },
+    {
+      "title": "American Airlines Capacity Planning",
+      "stat": "Dallas first: 10 routes, ~2.5M more seats in 2027",
+      "image": "images/aa-4-recommendation.jpg",
+      "gallery": ["images/aa-1-recovery.jpg", "images/aa-2-vs-southwest.jpg", "images/aa-3-2027-capacity.jpg", "images/aa-4-recommendation.jpg"],
+      "galleryStyle": "slides",
+      "shows": "Data pipelines, forecasting, competitor benchmarking, dashboards",
+      "color": "#c9d7e6",
+    "category": "Analytics & Product Innovation",
+      "tools": [
+        "Tableau",
+        "Alteryx",
+        "Python",
+        "BTS data",
+        "Competitive intelligence"
+      ],
+      "problem": "How much capacity will American need at its hubs in 2027, and how does it compare with Southwest on shared routes?",
+      "did": "Compiled 2019 to 2025 BTS data covering 387 American and 222 Southwest airports. Co-built interactive Tableau dashboards on post-COVID hub recovery, shared-route seat utilization and 2027 capacity needs.",
+      "result": "Ten hubs carried 104.6% of 2019 passengers in 2025, but only 6 of 10 were back above 2019. American beat Southwest's load factor on 42 of 46 Dallas shared routes (91.3%), versus 81 of 120 elsewhere. Ten routes need about 2.5M more seats in 2027 to hold an 85% load factor. Recommendation: add 2027 summer capacity on those 10 routes first, led from DFW.",
+      "role": "Owned the data end to end. Pulled the BTS data, cleaned it in Alteryx and checked it with AI tools, then shared it so classmates could build their own analyses. Wrote the strategy questions for all 3 dashboards, built the second dashboard, and used Python to merge all 3 dashboards' data into one packaged workbook.",
+      "link": "https://public.tableau.com/app/profile/lynne.berka/viz/Team5-DataVis/Dashboard1HubRecovery",
+      "linkLabel": "Open in Tableau Public",
+      "embed": "https://public.tableau.com/views/Team5-DataVis/Dashboard1HubRecovery"
+    },
+    {
+      "title": "Gartner Case Competition: From AI Pilots to Enterprise Value",
+      "stat": "$1.8M in stalled pilots cut",
+      "shows": "Financial modeling, scoring and prioritization, executive storytelling",
+      "color": "#d6e2c8",
+    "category": "Business Strategy & Consulting",
+      "tools": [
+        "Consulting",
+        "Financial modeling",
+        "Excel",
+        "AI governance"
+      ],
+      "problem": "A government agency paused new AI spending after its pilots stalled. 38% of its $5.8M AI budget was non-performing or redundant. What should it keep, fix or stop?",
+      "did": "Scored 9 pilots on five tests (mission value, risk, adoption, scalability, ROI) and sorted them into scale, remediate, consolidate or stop. Co-designed an 18-month roadmap and governance model, and built a 3-year TCO model.",
+      "result": "Recommended stopping or suspending $1.8M of pilots and moving budget toward training, which got $180K against $4.05M on software. The model pays back in Year 4 with a $456K net benefit.",
+      "role": "Built the full 48-slide deck. Scored the 9 pilots in Excel, co-designed the roadmap and governance model, and modeled the 3-year TCO. Team project.",
+      "image": "images/gartner-cover.jpg",
+      "link": "files/Gartner-AI-Case-Jessica-Ogwuru.pdf",
+      "linkLabel": "Download the full deck (PDF)",
+      "embed": ""
+    },
+    {
+      "title": "Pony Funds: Scholarship Finder for SMU Students",
+      "shows": "Database design in SQL, data collection, product thinking",
+      "color": "#efc9bf",
+    "category": "Analytics & Product Innovation",
+      "tools": [
+        "Python",
+        "Streamlit",
+        "MySQL",
+        "SQL",
+        "Claude API",
+        "UX/UI"
+      ],
+      "problem": "SMU funding is spread across admissions pages, department emails and other sites, so students can't tell what they qualify for.",
+      "did": "Built a live web app on a 27-table MySQL database (2 views, 5 triggers) holding 64 real SMU funding records and 447 programs. Students filter by class year and program, save and track awards, or drop in a resume to get matches. An Ask the Catalog feature has Claude write one checked, read-only SQL query.",
+      "result": "Every listing links to its official source. Missing amounts and deadlines show as \"Not published\" instead of a guess.",
+      "role": "Built the entire app on my own with AI-assisted development. The idea came from teammate Raissa Umwali, and we each gathered half the data.",
+      "image": "images/pony-funds.jpg",
+      "link": "https://ponyfunds-smu.streamlit.app/",
+      "linkLabel": "Open the live app",
+      "embed": ""
+    },
+    {
+      "title": "AvalonBay Renter Typing Tool",
+      "stat": "75.8% right on 628 holdout renters",
+      "shows": "Predictive classification, turning a model into a tool people can use",
+      "category": "Consumer Insights & Marketing",
+      "tools": ["Naive Bayes", "HTML/JavaScript", "Segmentation"],
+      "problem": "Once AvalonBay knows its three renter segments, how does a leasing team tell which segment a new renter belongs to?",
+      "did": "Turned the segmentation model into a short web tool. A renter answers 4 questions, one about rent budget and three about apartment features, and the tool places them in a segment.",
+      "result": "Correct for 75.8% of 628 holdout renters. Anyone can try it in about a minute.",
+      "role": "Built the tool myself as part of the AvalonBay team project.",
+      "image": "images/avalonbay-floorplan.jpg",
+      "link": "demos/avalonbay-typing-tool.html",
+      "linkLabel": "Try the typing tool"
+    },
+    {
+      "title": "Metro Cable & Wireless: Taking Phone Sales Online",
+      "stat": "$13.1K in new online sales",
+      "shows": "E-commerce setup, email marketing, sales tracking",
+      "category": "Consumer Insights & Marketing",
+      "tools": ["WordPress", "WooCommerce", "HubSpot", "MailPoet", "Canva", "JavaScript", "Excel"],
+      "problem": "A tech hardware supplier sold everything over the phone, with no online store and customer records spread across calls.",
+      "did": "Rebuilt the sales workflow on WordPress and WooCommerce with an Excel customer database. Digitized 100+ products with Canva and JavaScript and set up automated emails in MailPoet and HubSpot.",
+      "result": "100+ products online and $13.1K in online sales.",
+      "role": "Marketing Systems Lead. Did this work on my own.",
+      "image": "images/onyx/metro-cable-site.png",
+      "link": "https://metrocableandwireless.com",
+      "linkLabel": "Visit the website"
+    },
+    {
+      "title": "Violet Stays: Pricing Two Airbnbs",
+      "stat": "$40.7K booked, 5.0 from 69 reviews",
+      "next": "A booking and pricing dashboard built from my own listing data: bookings, reviews, and each month's highs and lows, plus how my pricing changes moved them.",
+      "shows": "Seasonal pricing, occupancy and revenue tracking",
+      "category": "Business Strategy & Consulting",
+      "tools": ["Revenue management", "Pricing", "Excel", "Market research"],
+      "problem": "How do you keep two short-term rentals booked and priced right through slow seasons and big local events?",
+      "did": "Tracked booking trends, local events and seasonality, and used them to set pricing, promotions and how each listing was positioned.",
+      "result": "$40.7K in booking value over 12 months, 80% occupancy, and a 5.0 rating across 69 guest reviews.",
+      "role": "Founder. Ran both homes, The Vibe Vault in Dallas and Zen Oasis in Frisco, and made every pricing decision.",
+      "image": "images/violet-stays.jpg",
+      "gallery": ["images/violet-vibe-vault.jpg", "images/violet-zen-oasis.jpg"],
+      "link": ""
+    },
+    {
+      "title": "Star Care Solutions: Launching a Care Company",
+      "stat": "9 referral contracts from 30 facilities",
+      "shows": "B2B outreach, market research, operations",
+      "category": "Business Strategy & Consulting",
+      "tools": ["Business development", "Recruiting", "Operations", "Canva", "Web design"],
+      "problem": "A new in-home care company needs referrals and caregivers before it can serve a single family.",
+      "did": "Reached out to 30 healthcare facilities, made 3 targeted flyers and an intake website, and ran caregiver recruiting, licensing, payroll and client intake.",
+      "result": "9 referral contracts. 80 caregivers screened, 15 shortlisted and 5 hired.",
+      "role": "Founder and Executive Director.",
+      "image": "images/onyx/star-care.png",
+      "link": "https://starcarellc.com",
+      "linkLabel": "Visit the website"
+    },
+    {
+      "title": "Hegi Center Student KPI Dashboard",
+      "stat": "75 students tracked in one view",
+      "shows": "Cleaning and joining data from two systems, KPI design, dashboards",
+      "category": "Analytics & Product Innovation",
+      "tools": ["Advanced Excel", "Canvas data", "12Twenty data", "Dashboards"],
+      "problem": "The career center tracked student engagement in two systems that didn't agree, so it was hard to see who was falling behind.",
+      "did": "Reconciled Canvas and 12Twenty data for 75 students and built an Excel KPI dashboard that segments engagement.",
+      "result": "Staff can see engagement by segment and spot students at risk of dropping off. Student data stays private, so there is no public view.",
+      "role": "Built it on my own as Graduate Assistant, Internship Programs & Data Analytics.",
+      "image": "",
+      "link": ""
+    },
+    // ---- Certifications and licenses, from the resume. Optional: add "image" (certificate screenshot) and "link" (verify page). ----
+    { "category": "Certifications", "license": true, "title": "Life, Accident, Health & HMO Agent License", "issuer": "Texas Department of Insurance", "state": "Texas",
+      "problem": "Texas General Lines Agent license for life, accident, health and HMO insurance. Useful for roles that require it, such as wealth management and insurance.", "tools": ["Licensed: Life", "Accident & Health", "HMO"],
+      "image": "", "link": "", "linkLabel": "" },
+    { "category": "Certifications", "title": "Google Analytics Certification", "issuer": "Google",
+      "problem": "Setting up tracking, reading reports and measuring campaign results in Google Analytics.", "tools": ["Google Analytics", "Web analytics"],
+      "image": "[certificate image]", "link": "[verify link]", "linkLabel": "Verify this certificate" },
+    { "category": "Certifications", "title": "HubSpot Inbound Marketing", "issuer": "HubSpot Academy",
+      "problem": "Inbound marketing: attracting, converting and keeping customers with content, email and a CRM.", "tools": ["HubSpot", "Inbound marketing", "CRM"],
+      "image": "[certificate image]", "link": "[verify link]", "linkLabel": "Verify this certificate" },
+    { "category": "Certifications", "title": "Passport Market Research Certification", "issuer": "Euromonitor International",
+      "problem": "Market and industry research with Euromonitor's Passport database.", "tools": ["Market research", "Euromonitor Passport"],
+      "image": "[certificate image]", "link": "[verify link]", "linkLabel": "Verify this certificate" },
+    { "category": "Certifications", "title": "Microsoft Office Specialist", "issuer": "Microsoft",
+      "problem": "Certified skills in Microsoft Office.", "tools": ["Excel", "Microsoft Office"],
+      "image": "[certificate image]", "link": "[verify link]", "linkLabel": "Verify this certificate" },
+    { "category": "Certifications", "title": "HTML & Web Development",
+      "problem": "Building web pages with HTML and CSS.", "tools": ["HTML", "CSS"],
+      "image": "[certificate image]", "link": "[verify link]", "linkLabel": "Verify this certificate" }
+  ],
+
+  // Studio Onyx, your creative studio. Shown as its own white section, in its own style.
+  // size: "wide" (big landscape), "half" (two side by side) or "tall" (portrait, three across).
+  studio: {
+    name: "Studio Onyx",
+    motto: "Your vision. My mission.",
+    since: "Since 2022",
+    email: "jogwuru@smu.edu",
+    stats: [
+      { value: "11", label: "clients" },
+      { value: "7+", label: "industries" },
+      { value: "21K", label: "TikTok followers, grown from zero" }
+    ],
+    volumes: [
+      {
+        vol: "Vol. 1", name: "Capture",
+        line: "Campaigns, events and pitches I built from the ground up: community initiatives, corporate commissions and creative experiments.",
+        items: [
+          { size: "wide", title: "Black Joy", kind: "Event hosting", text: "A year-long initiative with a theme of Black Joy, developed by the Black Student Coalition board, which I co-founded and served as Vice President.", image: "images/onyx/black-joy.png" },
+          { size: "tall", title: "Models Wanted ASAP", kind: "Event hosting", text: "A modeling audition to cast an upcoming fashion show that celebrated Black excellence with Black models, designers and crew.", image: "images/onyx/asap.jpg", video: "video/asap.mp4" },
+          { size: "half", title: "Equity Residential Chicago Campaign", kind: "Pitch", text: "A campaign montage commissioned by Equity Residential, promoting its plans to expand into the Chicagoland area.", image: "images/onyx/equity-residential.jpg", video: "video/equity-residential.mp4" },
+          { size: "half", title: "Talkz Wit Tobyz", kind: "Pitch", text: "A podcast call to action for a YouTube creator, showing the host, the show and how often new episodes drop.", image: "images/onyx/talkz.jpg", video: "video/talkz.mp4" },
+          { size: "wide", title: "Autumn Fest", kind: "Event hosting", text: "A pre-Halloween festival with game trucks, tailgates and free refreshments. Entry cost a can of food, a school supply or a toy, which kicked off our drive to fill backpacks for kids in the area.", image: "images/onyx/autumn-fest.png" },
+          { size: "tall", title: "FCG Member Social", kind: "Event hosting", text: "A networking night for FCG members with professionals from Accenture, EY, Boeing, Deloitte and more. Students practiced elevator pitches and made real connections. The free food helped.", image: "images/onyx/fcg.jpg", video: "video/fcg.mp4" }
+        ]
+      },
+      {
+        vol: "Vol. 2", name: "Create",
+        line: "Websites, brand identities and mockups, where design, strategy and storytelling meet.",
+        items: [
+          { size: "wide", title: "Metro Cable & Wireless", kind: "Brand mockup + website", text: "Mockups for Hardware Boys, a tech hardware supplier, and the Metro Cable & Wireless website I recoded. 100+ products online and $13.1K in online sales.", image: "images/onyx/metro-cable-site.png", link: "https://metrocableandwireless.com/" },
+          { size: "tall", title: "Star Care Solutions", kind: "Brand + website", text: "The caregiving company I founded to bring affordable in-home care to families across Dallas. I made the brand, flyers and website.", image: "images/onyx/star-care.png", link: "https://starcarellc.com/" },
+          { size: "half", title: "T.N. Signature Realty", kind: "Brand + website", text: "A real estate hospitality company. I designed the logo, photographed and staged the property, and built the website.", image: "images/onyx/tn-logo.png", fit: "contain", bg: "#1d1f1c", link: "https://nosignaturerealty.wixsite.com/tobstar" },
+          { size: "half", title: "The HQ by Tutu Adeniran", kind: "Website", text: "A blog and bio site for a speaker who helps organizations rebuild trust, inclusion and integrity at work.", image: "images/onyx/the-hq.png", fit: "contain", bg: "#ffffff", link: "https://testingto.my.canva.site/tutu" }
+        ]
+      },
+      {
+        vol: "Vol. 3", name: "Edit",
+        line: "Print, promo and editorial design.",
+        items: [
+          { size: "tall", title: "Mandy's Beauty", kind: "Promo flyer", text: "A flyer for a limited-time special. Clean and bold, elevated without losing the warmth of a local beauty brand.", image: "images/onyx/mandys-beauty.png" },
+          { size: "tall", title: "Nomso Cuts", kind: "Service menu", text: "The service menu for my barber business: clear layout, fair prices and every service in one place.", image: "images/onyx/nomso-cuts.png" },
+          { size: "tall", title: "Lynn University", kind: "Editorial layout", text: "A commissioned sports article layout for Lynn University athletics. I handled the visual direction and editorial structure.", image: "images/onyx/lynn.jpg", fit: "contain", bg: "#ffffff" }
+        ]
+      }
+    ],
+    story: { title: "21K followers, no ads", text: "An anime and humor TikTok I grew from zero by testing formats and watching what people shared. 21K followers and 1.6M likes." }
+  },
+
+  // In the works: ideas I am building now. Visitors can toss them around and click to open.
+  // Add an idea anytime. When it's finished, move it up into "work" and it gets a folder.
+  // "label" is the short name written on the ball.
+  // "ball" and "unfold" are made by career/paper-sim/build.py: a 3D notebook page with this idea written on it,
+  // crumpled into the ball and opened again. Change an idea's words and rebuild so the page matches.
+  // "doodle": a photo of your own drawing for this idea (e.g. "images/doodles/airbnb.png"). Until then a simple line doodle shows.
+  ideas: [
+    {
+      title: "Airbnb Pricing Dashboard",
+      label: "Airbnb dashboard",
+      note: "A dashboard built from my own Violet Stays data: bookings, reviews, and each month's highs and lows. I'm changing my pricing now, so it will show what the change actually did.",
+      status: "Starting now",
+      tools: ["Tableau", "Excel", "Pricing analysis"],
+      ball: "images/balls/crumple-airbnb.webp",
+      unfold: { path: "images/unfold/airbnb/f", fit: 0.9083 }
+    },
+    {
+      title: "Qualtrics Results Tool",
+      label: "Qualtrics tool",
+      note: "Drop in any Qualtrics survey export and get the results back: response counts, key splits and charts, ready to share. No analyst needed.",
+      status: "Planned",
+      tools: ["Qualtrics", "Python", "Survey analysis"],
+      ball: "images/balls/crumple-qualtrics.webp",
+      unfold: { path: "images/unfold/qualtrics/f", fit: 0.8301 }
+    },
+    {
+      title: "Student Engagement Tracker",
+      label: "Engagement tracker",
+      note: "Drop in a Canvas gradebook and see which students are engaged and who is falling behind. It grows out of the KPI dashboard I built at the Hegi Career Center.",
+      status: "Planned",
+      tools: ["Canvas data", "Excel", "Dashboards"],
+      ball: "images/balls/crumple-engagement.webp",
+      unfold: { path: "images/unfold/engagement/f", fit: 0.9699 }
+    },
+    {
+      title: "Hegi Match",
+      label: "Hegi Match",
+      note: "AI matching for job seekers and recruiters: load a database of jobs and a catalog of resumes, and it suggests the best matches. The goal is fewer \"unfortunately\" emails on both sides. It started as an internship matcher for SMU's Hegi Career Center and is built so any company could plug in its own job database.",
+      status: "Working prototype",
+      tools: ["AI", "HTML/JavaScript", "Workflow design"],
+      image: "images/hegi-match.jpg",
+      ball: "images/balls/crumple-hegi.webp",
+      unfold: { path: "images/unfold/hegi/f", fit: 0.7971 },
+      link: "demos/hegi-match.html",
+      linkLabel: "Open the working prototype"
+    },
+    {
+      title: "My Brain",
+      label: "My Brain",
+      note: "My second brain, as a web app. I drop in an idea from anywhere, even a TikTok, and it connects the idea to my other notes and builds on it with me.",
+      status: "Building now",
+      tools: ["JavaScript", "Vercel", "Gemini API", "GitHub"],
+      ball: "images/balls/crumple-mybrain.webp",
+      unfold: { path: "images/unfold/mybrain/f", fit: 0.9222 }
+    },
+    {
+      title: "New Certifications",
+      label: "New certs",
+      note: "In progress this winter: Google Project Management (a first step toward the PMP) and HubSpot Reporting, plus Qualtrics XM Fundamentals training. I skip certificates that repeat what my master's already teaches.",
+      status: "In progress",
+      tools: ["Project management", "HubSpot", "Qualtrics"],
+      ball: "images/balls/crumple-certs.webp",
+      unfold: { path: "images/unfold/certs/f", fit: 1.0681 }
+    }
+  ],
+  // Notes beside the bin as it fills up: "at" = how many ideas are in the bin. Remove a line to turn it off.
+  binNotes: [
+    { at: 4, text: "Bin's full. Time to take out the trash, or finish one and file it." },
+    { at: 5, text: "Wow, good thing there's no deadline, huh?" }
+  ],
+
+  // Every ball in the bin is a real idea above. Leave this empty so there are no blank balls.
+  scraps: [],
+
+  // Handwritten note beside the About heading.
+  aboutNote: "The person behind the folders, and where I've put in the hours.",
+
+  about: "I'm a creative who's always generating ideas and teaching myself something new. I understand business problems, and I already work with data. I turn a problem into a campaign or feature the data supports, and when one isn't working, I find out why and recommend the fix.",
+
+  skills: {
+    "Analytics": ["SQL", "Python", "R", "Tableau", "Power BI", "Alteryx", "Advanced Excel", "Qualtrics", "Google Analytics"],
+    "AI & automation": ["Multi-agent systems (My Brain routes work across Gemini, Claude and OpenAI)", "AI agents and automation workflows", "AI apps on the Gemini API (the Ask about Jessica chat)", "AI matching (Hegi Match)", "semantic search with embeddings", "training and running models on my own GPU", "AI-checked data pipelines (Alteryx)"],
+    "Build": ["MySQL", "Streamlit", "JavaScript", "HTML/CSS", "Salesforce", "HubSpot"],
+    "Design": ["Figma", "Canva", "UX/UI", "WordPress", "Shopify"]
+  },
+
+  experience: [
+    { role: "Graduate Assistant, Internship Programs & Data Analytics", org: "SMU Hegi Family Career Development Center", dates: "2026 to now",
+      point: "Built an Excel KPI dashboard for 75 students, reconciling Canvas and 12Twenty data to flag retention risk." },
+    { role: "Logistics Account Executive", org: "Total Quality Logistics", dates: "2026",
+      point: "300+ prospecting calls a day; negotiated freight bookings up to $15K a day." },
+    { role: "Founder", org: "Violet Stays", dates: "2025 to 2026",
+      point: "$40.7K in bookings across 2 Airbnb properties in 12 months, 80% occupancy, 5-star rating." },
+    { role: "Founder & Executive Director", org: "Star Care Solutions", dates: "2025 to 2026",
+      point: "Won 9 referral contracts through outreach to 30 healthcare facilities." },
+    { role: "Marketing Systems Lead", org: "Metro Cable & Wireless", dates: "2024 to 2025",
+      point: "Moved phone sales online: 100+ products digitized, $13.1K in online sales." }
+  ],
+
+  education: [
+    { degree: "MS Business Analytics", school: "SMU Cox School of Business", dates: "May 2027", degreeLink: "https://smu.edu/cox/msba", schoolLink: "https://www.smu.edu/cox" },
+    { degree: "BS Marketing, Summa Cum Laude", school: "University of Illinois Chicago", note: "Concentrations: Innovation and Project Strategies; Digital Marketing", dates: "Dec 2023", degreeLink: "https://catalog.uic.edu/ucat/colleges-depts/business-administration/marketing/bs/", schoolLink: "https://business.uic.edu/" }
+  ]
+};
