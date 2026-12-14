@@ -40,7 +40,7 @@
 
   // ---------- finished work: folders ----------
   const sheet = $('sheet'), sheetIn = $('sheet-in');
-  const open = (html, cls = '') => { sheet.className = `sheet ${cls}`; sheetIn.innerHTML = html; if (!sheet.open) sheet.showModal(); sheet.scrollTop = 0; };
+  const open = (html, cls = '') => { const on = $('onyx'); if (on && sheetIn.contains(on)) $('studio').appendChild(on); sheet.className = `sheet ${cls}`; sheetIn.innerHTML = html; if (!sheet.open) sheet.showModal(); sheet.scrollTop = 0; };
   sheet.addEventListener('click', (e) => { if (e.target === sheet || e.target.closest('.x') || e.target.closest('a[href^="#"]')) sheet.close(); });
 
   $('work-intro').innerHTML = `<b>${esc(S.intro)}</b><small>Open a folder to see the work inside.</small>`;
@@ -76,7 +76,7 @@
   $('folders').addEventListener('click', (e) => {
     const b = e.target.closest('.folder'); if (!b) return;
     const f = S.folders[b.dataset.i];
-    if (f.goTo) document.querySelector(f.goTo).scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); else folderView(+b.dataset.i);
+    if (f.goTo) onyxView(); else folderView(+b.dataset.i);
   });
   sheet.addEventListener('click', (e) => {
     const file = e.target.closest('.file, .lic'); if (file) return caseView(+file.dataset.p, +file.dataset.f);
@@ -95,6 +95,15 @@
         <p class="num">${String(k + 1).padStart(2, '0')}</p><span class="kind">${esc(it.kind)}</span><h3>${esc(it.title)}</h3><p>${esc(it.text)}</p>
         ${it.link ? `<a class="site" href="${esc(it.link)}" target="_blank" rel="noopener">Visit the website</a>` : ''}</article>`).join('')}</div></div>`).join('')}
     <div class="story up"><b>21K</b><div><h3>${esc(st.story.title)}</h3><p>${esc(st.story.text)}</p></div></div>`;
+  // Studio Onyx lives in its own folder (opens as a sheet) to keep the page short
+  const onyxNode = $('onyx');
+  function onyxView() {
+    open('<div class="sheet-pad onyx onyx-sheet"><div class="sheet-bar"><span class="crumb">Folder</span><button class="x">Close</button></div></div>', 'wide');
+    sheetIn.firstChild.appendChild(onyxNode);
+    onyxNode.querySelectorAll('.up').forEach((el) => el.classList.add('in'));
+  }
+  sheet.addEventListener('close', () => { if (onyxNode.parentNode !== $('studio')) { onyxNode.querySelectorAll('video').forEach((v) => v.pause()); $('studio').appendChild(onyxNode); } });
+  document.querySelectorAll('a[href="#studio"]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); onyxView(); }));
   const vio = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting && !reduce) e.target.play().catch(() => {}); else e.target.pause(); }), { threshold: .35 });
   document.querySelectorAll('.entry video').forEach((v) => vio.observe(v));
 
@@ -454,7 +463,7 @@
 
   const spots = [.09, .27, .73, .91, .44, .57];
   // Phones get a zoomed-out bin: smaller balls (the can shrinks in CSS, and the physics scale with it).
-  const binScale = ($('bin-stage')?.offsetWidth || 1000) < 640 ? 0.6 : 1;
+  const binScale = ($('bin-stage')?.offsetWidth || 1000) < 640 ? 0.78 : 1;
   const binItems = [
     ...S.ideas.map((d, i) => ({ src: d.ball || ballSrc(S.scraps[i]), r: (S.ideas.length > 4 ? 64 : 70) * binScale, label: d.label || d.title, at: spots[i % spots.length], open() { openIdea(d, this.el, this.a); } })),
     ...S.scraps.slice(0, 9).map((n, i) => ({ src: ballSrc(n), r: (34 + (i % 3) * 5) * binScale, inBin: i < 7, at: i >= 7 ? [.42, .6][i - 7] : null }))
@@ -521,7 +530,7 @@
     (S.experience || []).forEach((e) => f(`experience job worked ${e.role} ${e.org}`, `${e.role}, ${e.org} (${e.dates}). ${e.point || ''}`));
     (S.education || []).forEach((e) => f(`education degree school study studying ${e.degree} ${e.school}`, `${e.degree}, ${e.school} (${e.dates}).`));
     (S.ideas || []).forEach((d) => f(`idea ideas building working on next ${d.title} ${(d.tools || []).join(' ')}`, `${d.title} (${(d.status || '').toLowerCase()}): ${d.note}`));
-    if (S.studio) f('studio onyx design brand creative clients agency', `Studio Onyx is ${S.firstName}'s design studio: brands, websites, campaigns and events for real clients. Scroll to the Studio Onyx section to see the work.`);
+    if (S.studio) f('studio onyx design brand creative clients agency', `Studio Onyx is ${S.firstName}'s design studio: brands, websites, campaigns and events for real clients. Open the Studio Onyx folder to see the work.`);
     return F;
   })();
   const hit = (keys, w) => keys.has(w) || (w.length > 5 && [...keys].some((k) => k.length > 5 && (k.startsWith(w.slice(0, -2)) || w.startsWith(k.slice(0, -2)))));

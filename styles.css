@@ -398,3 +398,30 @@ em { font-family:var(--serif); font-style:italic; font-weight:400; font-stretch:
   .ball .tag { font-size:.85rem; }
   .hint { font-size:1.05rem; left:20px; top:16px; }
 }
+
+/* Dec 14: Studio Onyx is a folder now (opens in the sheet), section hidden from the page */
+#studio { display:none; }
+.sheet.wide { background:#fff; }
+.onyx.onyx-sheet { margin:0; border:0; padding:34px 40px 60px; background:#fff; }
+.onyx-sheet #onyx { padding:0; max-width:none; }
+.onyx-sheet .vol { padding-top:80px; }
+/* phones: nothing wider than the screen, compact menu, aligned Onyx numbers, bigger bin */
+.entries > *, .files > * { min-width:0; }
+.entry .media img, .entry .media video { max-width:100%; }
+@media (max-width:720px) {
+  .nav { gap:10px; }
+  .brand { font-size:1.1rem; gap:8px; white-space:nowrap; }
+  .brand img { width:26px; height:auto; }
+  .nav { height:auto; flex-wrap:wrap; row-gap:6px; padding-top:12px; padding-bottom:10px; }
+  .nav nav { width:100%; display:flex; justify-content:space-between; gap:8px; }
+  .nav nav a { display:inline-flex; font-size:.88rem; white-space:nowrap; }
+  .onyx-sheet .entries { grid-template-columns:1fr; }
+  .onyx-sheet .entries > .entry { grid-column:1 / -1; }
+  .onyx.onyx-sheet { padding:22px 18px 40px; }
+  .onyx-stats { display:grid; grid-template-columns:repeat(3, 1fr); gap:14px; }
+  .onyx-stats b { font-size:2.4rem; }
+  .onyx .story { grid-template-columns:auto 1fr; gap:16px; padding:20px; margin-top:60px; }
+  .onyx .story b { font-size:2.4rem; }
+  .onyx .story h3 { font-size:1.3rem; }
+}
+@media (max-width:640px) { .stage { height:440px; } .bin { width:190px; height:219px; } }
