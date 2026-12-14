@@ -137,6 +137,9 @@ window.SITE = {
     { name: "Business Strategy & Consulting", short: "Strategy & Consulting", color: "#36c97c" },
     { name: "Certifications", short: "Certifications", color: "#e85d75",
       note: "In progress: Google Project Management (toward the PMP), HubSpot Reporting, and Qualtrics XM Fundamentals training." },
+    { name: "Creative", short: "Creative", color: "#8fd3c7",
+      note: "Side projects I build because I got curious. Some turn into tools, some are just fun.",
+      peek: ["images/creative/paper-crumpled.jpg", "images/creative/paper-note.jpg", "images/creative/paper-bin.jpg"] },
     { name: "Studio Onyx", short: "Studio Onyx", color: "#1c1c1c", goTo: "#studio", peek: ["images/onyx/black-joy.png", "images/onyx/mandys-beauty.png", "images/onyx/tn-logo.png"] }
   ],
 
@@ -323,7 +326,32 @@ window.SITE = {
       "image": "[certificate image]", "link": "[verify link]", "linkLabel": "Verify this certificate" },
     { "category": "Certifications", "title": "HTML & Web Development",
       "problem": "Building web pages with HTML and CSS.", "tools": ["HTML", "CSS"],
-      "image": "[certificate image]", "link": "[verify link]", "linkLabel": "Verify this certificate" }
+      "image": "[certificate image]", "link": "[verify link]", "linkLabel": "Verify this certificate" },
+    {
+      "title": "Paper Physics: The Idea Bin",
+      "stat": "Real paper, filmed and measured",
+      "shows": "Attention to detail, research, testing and iteration",
+      "color": "#eef2ef",
+      "category": "Creative",
+      "tools": [
+            "JavaScript",
+            "Python",
+            "3D rendering",
+            "Physics simulation",
+            "AI pair coding"
+      ],
+      "problem": "Can a crumpled idea on a screen feel like real paper? It should crumple, fly, drop, bounce and open back up the way a real sheet does.",
+      "did": "Filmed real paper balls being crumpled, tossed and opened, and checked every version against them. Each sheet is a lined page with my handwriting, folded along random creases and rendered in 3D. The physics come from real paper-ball numbers: about 5 g, 7 cm across, a top falling speed near 5.5 m/s and a soft bounce. The trash can has solid walls, so a ball only goes in or out over the rim.",
+      "result": "Six idea balls you can toss, sink in the can, or click to unfold into a readable note. Labels shift so they never overlap, and balls settle instead of spinning forever. It took several rounds: the first versions looked like dented playdough.",
+      "role": "Mine from idea to final call: the reference videos, every review round and the judgment on what looked real. Built with AI as my coding partner.",
+      "next": "A few more throw and bounce tweaks, and my own doodles on the notes.",
+      "image": "images/creative/paper-bin.jpg",
+      "gallery": ["images/creative/paper-unfold-frames.jpg", "images/creative/paper-crumpled.jpg", "images/creative/paper-opening.jpg", "images/creative/paper-note.jpg"],
+      "galleryStyle": "slides",
+      "link": "#ideas",
+      "linkLabel": "Toss one yourself",
+      "embed": ""
+    }
   ],
 
   // Studio Onyx, your creative studio. Shown as its own white section, in its own style.
