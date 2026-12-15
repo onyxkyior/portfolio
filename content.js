@@ -493,23 +493,29 @@ window.SITE = {
   about: "I'm a creative who's always generating ideas and teaching myself something new. I understand business problems, and I already work with data. I turn a problem into a campaign or feature the data supports, and when one isn't working, I find out why and recommend the fix.",
 
   skills: {
-    "Analytics": ["SQL", "Python", "R", "Tableau", "Power BI", "Alteryx", "Advanced Excel", "Qualtrics", "Google Analytics"],
+    "Analytics": ["SQL", "Python", "R", "Tableau", "Power BI", "Alteryx", "Advanced Excel", "Access", "Qualtrics", "Google Analytics"],
     "AI & automation": ["Multi-agent systems (My Brain routes work across Gemini, Claude and OpenAI)", "AI agents and automation workflows", "AI apps on the Claude API (the Ask about Jessica chat)", "AI matching (Hegi Match)", "semantic search with embeddings", "training and running models on my own GPU", "AI-checked data pipelines (Alteryx)"],
-    "Build": ["MySQL", "Streamlit", "JavaScript", "HTML/CSS", "Salesforce", "HubSpot"],
-    "Design": ["Figma", "Canva", "UX/UI", "WordPress", "Shopify"]
+    "Build": ["Microsoft Azure", "GitHub Actions (CI/CD)", "Vercel", "FastAPI", "Streamlit", "MySQL", "JavaScript", "HTML/CSS", "Salesforce", "HubSpot"],
+    "Design": ["Figma", "Canva", "UX/UI", "Web design", "PowerPoint", "Visio", "WordPress", "Shopify"]
   },
 
   experience: [
     { role: "Graduate Assistant, Internship Programs & Data Analytics", org: "SMU Hegi Family Career Development Center", dates: "2026 to now",
-      point: "Built an Excel KPI dashboard for 75 students, reconciling Canvas and 12Twenty data to flag retention risk." },
+      points: ["Coordinate the IMPACT, ACCESS and Engage Dallas internships, from applications to placement prep, for 31 roles at 25 sites.",
+        "Built Hegi Match, an AI app that matches resumes to jobs any user can add several ways, aligning internship recruitment.",
+        "Build Qualtrics surveys and turn 12Twenty and Canvas data into student engagement reports for program leadership."] },
     { role: "Logistics Account Executive", org: "Total Quality Logistics", dates: "2026",
-      point: "300+ prospecting calls a day; negotiated freight bookings up to $15K a day." },
-    { role: "Founder", org: "Violet Stays", dates: "2025 to 2026",
-      point: "$40.7K in bookings across 2 Airbnb properties in 12 months, 80% occupancy, 5-star rating." },
+      points: ["Ranked daily at the top of my cohort on calls, bookings and margin, making 300+ prospecting calls a day.",
+        "Became the go-to broker for booking trucks on high-margin loads, holding a $1,000-per-load margin standard."] },
+    { role: "Founder & Revenue Manager", org: "Violet Stays", dates: "2025 to 2026",
+      points: ["$40.7K in booking value across 2 Airbnb properties in 12 months, with 80% occupancy and a 5-star rating.",
+        "Set dynamic pricing, promotions and listing positioning for each unit from booking trends, local events and seasonality."] },
     { role: "Founder & Executive Director", org: "Star Care Solutions", dates: "2025 to 2026",
-      point: "Won 9 referral contracts through outreach to 30 healthcare facilities." },
+      points: ["Managed caregiver recruitment (80 screened, 15 shortlisted, 5 hired), licensing, payroll and client intake.",
+        "Secured 9 referral contracts through outreach to 30 healthcare facilities, backed by 3 targeted flyers and an intake website."] },
     { role: "Marketing Systems Lead", org: "Metro Cable & Wireless", dates: "2024 to 2025",
-      point: "Moved phone sales online: 100+ products digitized, $13.1K in online sales." }
+      points: ["Moved phone-based sales online with a WordPress/WooCommerce store and an Excel customer database I built and ran.",
+        "Digitized 100+ products with Canva and JavaScript, driving $13.1K in online sales, and automated email with MailPoet and HubSpot."] }
   ],
 
   education: [

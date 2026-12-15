@@ -114,7 +114,7 @@ const CAP = '<svg class="cap-ic" viewBox="0 0 24 24" aria-hidden="true"><path d=
   if ($('about-note')) $('about-note').textContent = S.aboutNote || '';
   if (S.photo) $('portrait').src = S.photo; else $('portrait').remove();
   $('skills').innerHTML = Object.entries(S.skills).map(([g, l]) => `<div class="skill"><h3 class="label">${esc(g)}</h3><p>${l.map(esc).join(', ')}</p></div>`).join('');
-  $('exp').innerHTML = S.experience.map((e) => `<li><span class="when">${esc(e.dates)}</span><div><strong>${esc(e.role)}</strong><span class="org">${esc(e.org)}</span><p>${esc(e.point)}</p></div></li>`).join('');
+  $('exp').innerHTML = S.experience.map((e) => `<li><span class="when">${esc(e.dates)}</span><div><strong>${esc(e.role)}</strong><span class="org">${esc(e.org)}</span>${(e.points || [e.point]).filter(Boolean).map((t) => `<p>${esc(t)}</p>`).join('')}</div></li>`).join('');
   const lk = (t, u) => u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>` : esc(t);
   $('edu').innerHTML = S.education.map((e) => `<li><span class="when">${esc(e.dates)}</span><div><strong>${lk(e.degree, e.degreeLink)}</strong><span class="org">${lk(e.school, e.schoolLink)}</span>${e.note ? `<span class="edu-note">${esc(e.note)}</span>` : ''}</div></li>`).join('');
   $('email').href = `mailto:${S.email}`; $('email').textContent = S.email;
@@ -529,7 +529,7 @@ const CAP = '<svg class="cap-ic" viewBox="0 0 24 24" aria-hidden="true"><path d=
     Object.entries(S.skills || {}).forEach(([g, l]) => f(`skills tools tool use stack ${g} ${l.join(' ')}`, `${g}: ${l.join(', ')}.`));
     (S.work || []).forEach((w) => f(`project work ${w.title} ${w.category || ''} ${(w.tools || []).join(' ')} ${w.shows || ''}`,
       `${w.title}: ${w.role ? w.role + ' ' : ''}${w.stat ? 'Result: ' + w.stat + '.' : ''}`));
-    (S.experience || []).forEach((e) => f(`experience job worked ${e.role} ${e.org}`, `${e.role}, ${e.org} (${e.dates}). ${e.point || ''}`));
+    (S.experience || []).forEach((e) => f(`experience job worked ${e.role} ${e.org}`, `${e.role}, ${e.org} (${e.dates}). ${(e.points || [e.point || '']).join(' ')}`));
     (S.education || []).forEach((e) => f(`education degree school study studying ${e.degree} ${e.school}`, `${e.degree}, ${e.school} (${e.dates}).`));
     (S.ideas || []).forEach((d) => f(`idea ideas building working on next ${d.title} ${(d.tools || []).join(' ')}`, `${d.title} (${(d.status || '').toLowerCase()}): ${d.note}`));
     if (S.studio) f('studio onyx design brand creative clients agency', `Studio Onyx is ${S.firstName}'s design studio: brands, websites, campaigns and events for real clients. Open the Studio Onyx folder to see the work.`);
