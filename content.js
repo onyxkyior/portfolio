@@ -519,7 +519,7 @@ window.SITE = {
   ],
 
   education: [
-    { degree: "MS Business Analytics", school: "SMU Cox School of Business", dates: "May 2027", degreeLink: "https://smu.edu/cox/msba", schoolLink: "https://www.smu.edu/cox" },
+    { degree: "MS Business Analytics", school: "SMU Cox School of Business", note: "Business Analytics Scholar", dates: "May 2027", degreeLink: "https://smu.edu/cox/msba", schoolLink: "https://www.smu.edu/cox" },
     { degree: "BS Marketing, Summa Cum Laude", school: "University of Illinois Chicago", note: "Concentrations: Innovation and Project Strategies; Digital Marketing", dates: "Dec 2023", degreeLink: "https://catalog.uic.edu/ucat/colleges-depts/business-administration/marketing/bs/", schoolLink: "https://business.uic.edu/" }
   ]
 };

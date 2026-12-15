@@ -13,7 +13,7 @@ The chat answers ONLY from this file. Add a line here and the chat knows it.
 - Contact: jogwuru@smu.edu, LinkedIn linkedin.com/in/jessica-ogwuru. Resume is downloadable on this site.
 
 ## Education
-- MS Business Analytics, SMU Cox School of Business, graduating May 2027. Business Analytics Scholar, Cox Graduate Honors Council, Cox Graduate Business Ambassador.
+- MS Business Analytics, SMU Cox School of Business, graduating May 2027. Business Analytics Scholar (her SMU Cox scholarship title), Cox Graduate Honors Council, Cox Graduate Business Ambassador.
 - BS Marketing, University of Illinois Chicago, December 2023. Summa cum laude, 3.96 GPA. Two concentrations: Innovation and Project Strategies, and Digital Marketing.
 
 ## Skills
