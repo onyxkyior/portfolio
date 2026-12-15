@@ -50,7 +50,7 @@
     const n = f.goTo ? S.studio.volumes.reduce((a, v) => a + v.items.length, 0) : inFolder(f).length;
     const dark = parseInt(f.color.slice(1), 16) < 0x555555;
     return `<button class="folder up${dark ? ' dark' : ''}" style="--c:${esc(f.color)}" data-i="${i}" aria-label="Open folder ${esc(f.name)}">
-      <span class="icon"><span class="back"></span><span class="peek">${peek.map((s) => `<img src="${esc(s)}" alt="" loading="lazy">`).join('')}</span><span class="front"></span></span>
+      <span class="icon"><span class="back"></span><span class="peek">${peek.length ? peek.map((s) => `<img src="${esc(s)}" alt="" loading="lazy">`).join('') : inFolder(f).slice(0, 3).map((p) => `<span class="doc"><b>${esc(p.title.split(':')[0])}</b><i></i><i></i><i></i></span>`).join('')}</span><span class="front"></span></span>
       <span class="cap"><span class="name">${esc(f.short || f.name)}</span><span class="count">${n} ${n === 1 ? 'file' : 'files'}</span></span></button>`;
   }).join('');
 
