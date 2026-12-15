@@ -217,6 +217,29 @@ window.SITE = {
       "embed": ""
     },
     {
+      "title": "Hegi Match: Internship Matching for SMU",
+      "stat": "Live, still improving",
+      "graduated": true,
+      "shows": "Product thinking, matching logic, cloud deployment, AI integration",
+      "color": "#c9d6f0",
+    "category": "Analytics & Product Innovation",
+      "tools": [
+        "Python",
+        "FastAPI",
+        "Claude API",
+        "Microsoft Azure",
+        "GitHub Actions CI/CD"
+      ],
+      "problem": "Hegi staff place students into internships by hand across several programs, each with its own rules, so matching takes time and good fits get missed.",
+      "did": "Built an app that reads Hegi's raw files, works out which program they belong to and places students by that program's rules. It compares the job list with a catalog of resumes, uses cohort-wide optimization so the whole group is placed well, and flags positions that look mostly clerical. Anyone can add jobs several ways, so it fits any recruiting process.",
+      "result": "Live on Microsoft Azure with automated deploys through GitHub Actions, and approved by Hegi leadership. A public demo runs on made-up students and positions; staff sign in to use real files.",
+      "role": "Designed and built it on my own, with AI as my coding partner.",
+      "image": "images/hegi-match-live.jpg",
+      "link": "https://hegimatch-smu.northcentralus.cloudapp.azure.com/",
+      "linkLabel": "Try the live demo",
+      "embed": ""
+    },
+    {
       "title": "Pony Funds: Scholarship Finder for SMU Students",
       "shows": "Database design in SQL, data collection, product thinking",
       "color": "#efc9bf",
@@ -435,18 +458,6 @@ window.SITE = {
       tools: ["Canvas data", "Excel", "Dashboards"],
       ball: "images/balls/crumple-engagement.webp",
       unfold: { path: "images/unfold/engagement/f", fit: 0.9699 }
-    },
-    {
-      title: "Hegi Match",
-      label: "Hegi Match",
-      note: "AI matching for job seekers and recruiters: load a database of jobs and a catalog of resumes, and it suggests the best matches. The goal is fewer \"unfortunately\" emails on both sides. It started as an internship matcher for SMU's Hegi Career Center and is built so any company could plug in its own job database.",
-      status: "Working prototype",
-      tools: ["AI", "HTML/JavaScript", "Workflow design"],
-      image: "images/hegi-match.jpg",
-      ball: "images/balls/crumple-hegi.webp",
-      unfold: { path: "images/unfold/hegi/f", fit: 0.7971 },
-      link: "https://hegimatch-smu.northcentralus.cloudapp.azure.com/",
-      linkLabel: "Try the live demo"
     },
     {
       title: "My Brain",

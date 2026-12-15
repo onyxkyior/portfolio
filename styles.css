@@ -425,3 +425,8 @@ em { font-family:var(--serif); font-style:italic; font-weight:400; font-stretch:
   .onyx .story h3 { font-size:1.3rem; }
 }
 @media (max-width:640px) { .stage { height:440px; } .bin { width:190px; height:219px; } }
+
+/* graduated from the idea bin badge */
+.grad { display:inline-flex; align-items:center; gap:6px; align-self:flex-start; margin-bottom:6px; padding:3px 10px 3px 8px; border-radius:999px; background:var(--ink); color:#fff; font:500 .74rem/1.4 var(--sans); letter-spacing:.02em; }
+.grad .cap-ic { width:15px; height:15px; }
+.sheet-pad > .grad { margin-bottom:12px; font-size:.82rem; }

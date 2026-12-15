@@ -54,13 +54,15 @@
       <span class="cap"><span class="name">${esc(f.short || f.name)}</span><span class="count">${n} ${n === 1 ? 'file' : 'files'}</span></span></button>`;
   }).join('');
 
+const CAP = '<svg class="cap-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 1 9l11 5 9-4.1V16h2V9L12 4z" fill="currentColor"/><path d="M5.5 12.2V16c0 1.7 2.9 3 6.5 3s6.5-1.3 6.5-3v-3.8L12 15.1l-6.5-2.9z" fill="currentColor"/></svg>';
+  const grad = (p) => p.graduated ? `<span class="grad">${CAP}Graduated from the idea bin</span>` : '';
   function folderView(fi) {
     const f = S.folders[fi], all = inFolder(f), list = all.filter((p) => !p.license), lic = all.filter((p) => p.license);
     open(`<div class="sheet-pad"><div class="sheet-bar"><span class="crumb">Folder</span><button class="x">Close</button></div>
       <h3>${esc(f.name)}</h3>
       ${lic.length ? `<h4 class="sub-h">Licenses</h4><div class="lic-rows">${lic.map((p) => `<button class="lic" data-p="${S.work.indexOf(p)}" data-f="${fi}"><b>${esc(p.title)}</b><span>${esc(p.state)}${real(p.status) ? ` · ${esc(p.status)}` : ''}</span><span>${esc(p.issuer)}</span></button>`).join('')}</div><h4 class="sub-h">Certifications</h4>` : ''}${f.note ? `<p class="folder-note">${esc(f.note)}</p>` : ''}<div class="files">${list.map((p) => `<button class="file" data-p="${S.work.indexOf(p)}" data-f="${fi}">
         ${real(p.image) ? `<div class="thumb"><img src="${esc(p.image)}" alt=""></div>` : `<div class="thumb type" style="--c:${esc(f.color)}">${esc(p.title.split(':')[0])}</div>`}
-        <div class="meta"><b>${esc(p.title)}</b>${real(p.stat) ? `<strong class="stat">${esc(p.stat)}</strong>` : ''}${p.shows ? `<small class="shows">Shows: ${esc(p.shows)}</small>` : ''}<span>${esc(((p.problem || '').match(/^.*?[.?!](\s|$)/) || [p.problem || ''])[0].trim())}</span></div></button>`).join('')}</div></div>`);
+        <div class="meta">${grad(p)}<b>${esc(p.title)}</b>${real(p.stat) ? `<strong class="stat">${esc(p.stat)}</strong>` : ''}${p.shows ? `<small class="shows">Shows: ${esc(p.shows)}</small>` : ''}<span>${esc(((p.problem || '').match(/^.*?[.?!](\s|$)/) || [p.problem || ''])[0].trim())}</span></div></button>`).join('')}</div></div>`);
   }
   function caseView(pi, fi) {
     const p = S.work[pi];
@@ -70,7 +72,7 @@
     const media = gal ? `<div class="case-media">${gal}</div>` : p.embed ? `<div class="case-media"><iframe src="${esc(p.embed)}?:showVizHome=no&:embed=true" loading="lazy" title="${esc(p.title)}"></iframe></div>`
       : real(p.image) ? `<div class="case-media"><img src="${esc(p.image)}" alt="${esc(p.title)}"></div>` : '';
     open(`<div class="sheet-pad"><div class="sheet-bar"><span class="crumb"><button data-back="${fi}">${esc(S.folders[fi].short || S.folders[fi].name)}</button> / ${esc(p.title)}</span><button class="x">Close</button></div>
-      <h3>${esc(p.title)}</h3>${real(p.stat) ? `<p class="stat-big">${esc(p.stat)}</p>` : ''}${p.shows ? `<p class="shows-line"><b>Analyst skills shown</b> ${esc(p.shows)}</p>` : ''}<ul class="tags">${p.tools.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
+      ${grad(p)}<h3>${esc(p.title)}</h3>${real(p.stat) ? `<p class="stat-big">${esc(p.stat)}</p>` : ''}${p.shows ? `<p class="shows-line"><b>Analyst skills shown</b> ${esc(p.shows)}</p>` : ''}<ul class="tags">${p.tools.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
       ${media}<div class="facts">${facts}</div>${real(p.link) ? `<a class="btn" href="${esc(p.link)}"${ext(p.link)}>${esc(p.linkLabel || 'View project')}</a>` : ''}</div>`);
   }
   $('folders').addEventListener('click', (e) => {
