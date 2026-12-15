@@ -432,3 +432,9 @@ em { font-family:var(--serif); font-style:italic; font-weight:400; font-stretch:
 .thumb .grad-cap { position:absolute; left:-10px; top:-16px; font-size:2.1rem; transform:rotate(-18deg); z-index:2; filter:drop-shadow(0 3px 4px rgba(0,0,0,.25)); pointer-events:none; }
 h3 .grad-cap { display:inline-block; font-size:.6em; margin-left:.25em; transform:rotate(-14deg) translateY(-.35em); }
 .file:has(.grad-cap) .thumb img { border-radius:16px 16px 0 0; }
+/* folders with no images yet show paper sheets with the file names */
+.folder .peek .doc { display:flex; flex-direction:column; gap:5px; padding:8px 7px; box-sizing:border-box; text-align:left; overflow:hidden; }
+.folder .peek .doc b { font-family:var(--sans); font-weight:600; font-size:.58rem; line-height:1.2; color:var(--ink); display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; margin-bottom:2px; }
+.folder .peek .doc i { display:block; flex:none; height:3px; border-radius:2px; background:#e3e3e3; }
+.folder .peek .doc i:last-child { width:60%; }
+@media (max-width:640px) { .folder .peek .doc { padding:5px; gap:3px; } .folder .peek .doc b { font-size:.42rem; } .folder .peek .doc i { height:2px; } }
