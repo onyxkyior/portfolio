@@ -445,8 +445,8 @@ window.SITE = {
       image: "images/hegi-match.jpg",
       ball: "images/balls/crumple-hegi.webp",
       unfold: { path: "images/unfold/hegi/f", fit: 0.7971 },
-      link: "demos/hegi-match.html",
-      linkLabel: "Open the working prototype"
+      link: "https://hegimatch-smu.northcentralus.cloudapp.azure.com/",
+      linkLabel: "Try the live demo"
     },
     {
       title: "My Brain",
