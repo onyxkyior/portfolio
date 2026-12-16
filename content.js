@@ -374,6 +374,8 @@ window.SITE = {
       "galleryStyle": "slides",
       "link": "#ideas",
       "linkLabel": "Toss one yourself",
+      "link2": "files/Idea-Bin-v2-PRD-Jessica-Ogwuru.pdf",
+      "link2Label": "Read the 1-page PRD",
       "embed": ""
     }
   ],
