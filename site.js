@@ -283,8 +283,9 @@ const CAP = '<svg class="cap-ic" viewBox="0 0 24 24" aria-hidden="true"><path d=
       }
     }
     // labels: each one sits above its ball, and steps up (and tilts) if it would cover another label
+    // returns true while a label is still sliding into place, so the loop keeps running until it lands
     function labels() {
-      const placed = [];
+      const placed = []; let busy = false;
       [...balls].sort((p, q) => p.y - q.y).forEach((b, i) => {
         if (!b.tag) return;
         const inBin = G && b.inside && b.y > G.rim;
@@ -293,15 +294,16 @@ const CAP = '<svg class="cap-ic" viewBox="0 0 24 24" aria-hidden="true"><path d=
         const box = (l) => { const x0 = Math.min(Math.max(b.x - b.tw / 2, 4), W - b.tw - 4), y1 = b.y - b.r - 4 - l; return [x0, y1 - b.th, x0 + b.tw, y1]; };
         for (let t = 0; t < 8; t++) {
           const r = box(lift);
-          if (!placed.some((q) => r[0] < q[2] + 6 && r[2] > q[0] - 6 && r[1] < q[3] + 2 && r[3] > q[1] - 2)) break;
+          if (!placed.some((q) => r[0] < q[2] + 6 && r[2] > q[0] - 6 && r[1] < q[3] + 4 && r[3] > q[1] - 4)) break;
           lift += b.th * .8;
         }
         const r = box(lift); placed.push(r);
-        b.lift += (lift - b.lift) * .25;
+        b.lift += (lift - b.lift) * .25; if (Math.abs(lift - b.lift) > .5) busy = true; else b.lift = lift;
         const shift = r[0] - (b.x - b.tw / 2);
         b.tag.style.transform = `translate(${(b.x + shift).toFixed(1)}px, ${(b.y - b.r - 4 - b.lift).toFixed(1)}px) translate(-50%, -100%) rotate(${lift ? (i % 2 ? 3 : -5) : -3}deg)`;
         b.tag.style.opacity = inBin && lift > b.th * 3 ? .75 : 1;
       });
+      return busy;
     }
     function step(t) {
       let dt = Math.min(.05, (t - last) / 1000 || .016); last = t; let moving = false;
@@ -320,7 +322,7 @@ const CAP = '<svg class="cap-ic" viewBox="0 0 24 24" aria-hidden="true"><path d=
         if (!b.sleep && (b.held || mv > .15 || b.w)) moving = true;
         b.px = b.x; b.py = b.y;
       }
-      labels();
+      if (labels()) moving = true;
       if (fullNote) {
         const n = balls.filter((b) => b.inside && b.y > G.rim && !b.held).length, note = notes.find((x) => n >= Math.min(x.at, balls.length));
         if (note && fullNote.textContent !== note.text) fullNote.textContent = note.text;
