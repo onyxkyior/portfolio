@@ -14,7 +14,7 @@ The chat answers ONLY from this file. Add a line here and the chat knows it.
 
 ## Education
 - MS Business Analytics, SMU Cox School of Business, graduating May 2027. Business Analytics Scholar (her SMU Cox scholarship title), Cox Graduate Honors Council, Cox Graduate Business Ambassador.
-- BS Marketing, University of Illinois Chicago, December 2023. Summa cum laude, 3.96 GPA. Two concentrations: Innovation and Project Strategies, and Digital Marketing.
+- BS Marketing, University of Illinois Chicago, December 2023. 3.96 GPA. Two concentrations: Digital Marketing & Promotions, and Innovation and Design Thinking. Honors: Summa Cum Laude, Highest Distinction in Marketing, University Honors, Dean's List for 7 semesters, Business Scholar, and Honors College & Business College Ambassador.
 
 ## Skills
 - Analytics: SQL, Python, R, Tableau, Power BI, Alteryx, Advanced Excel, Qualtrics, Google Analytics.

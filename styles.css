@@ -460,3 +460,4 @@ h3 .grad-cap { display:inline-block; font-size:.6em; margin-left:.25em; transfor
 .gallery.slides .gfig img { border:1px solid var(--line); border-radius:8px; }
 .gallery.slides .gfig img[src*="paper-note"], .gallery.slides .gfig img[src*="paper-back"] { max-width:520px; display:block; margin:0 auto; }
 .gallery.slides .gfig figcaption { text-align:center; }
+.edu-note { white-space:pre-line; }
