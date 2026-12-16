@@ -425,7 +425,7 @@ window.SITE = {
     story: { title: "21K followers, no ads", text: "An anime and humor TikTok I grew from zero by testing formats and watching what people shared. 21K followers and 1.6M likes." }
   },
 
-  // In the works: a curated set of ideas (keep it to five). Visitors toss them around and click to open.
+  // In the works: a curated set of ideas (six for now; keep it small). Visitors toss them around and click to open.
   // When one is finished, move it into "work" (e.g. Creative or Analytics & Product) and it gets a folder. Nothing moves on its own.
   // "label" is the short name written on the ball.
   // "ball" and "unfold" are made by career/paper-sim/build.py: clean notebook paper with the title in pencil,
@@ -515,6 +515,26 @@ window.SITE = {
       tools: ["Game design", "Simulation", "Learning design"],
       ball: "images/balls/crumple-operation.webp",
       unfold: { path: "images/unfold/operation/f", fit: 0.9699, line: 2 }
+    },
+    {
+      title: "Summer '26",
+      label: "Summer '26",
+      category: "Interactive series, storytelling, learning",
+      hook: "What if a comedy show taught you English and you ~~studied~~ barely noticed?",
+      notes: [
+        "five friends stuck in summer English, which they passed",
+        "they sneak into the media room to make a movie",
+        "you pick the words, and your choices move the story"
+      ],
+      first: "a playable slice of episode 1",
+      stage: "prototype",
+      status: "Prototype in progress",
+      more: "An animated comedy-drama made in The Sims 4. Mr. English runs the program and the whole empty campus, and the students think he lives in the walls. Each ten-minute episode has about two learning moments, all optional, never a vocab quiz.",
+      aside: "Mr. English can see you. Only you.",
+      fine: "An original series in development. A fan project, not affiliated with Electronic Arts or Maxis.",
+      tools: ["Storytelling", "Interactive design", "The Sims 4"],
+      ball: "images/balls/crumple-summer26.webp",
+      unfold: { path: "images/unfold/summer26/f", fit: 0.7971, line: 2 }
     },
     {
       title: "The Last Drop",
