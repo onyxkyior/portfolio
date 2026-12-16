@@ -365,7 +365,7 @@ window.SITE = {
       ],
       "problem": "Can a crumpled idea on a screen feel like real paper? It should crumple, fly, drop, bounce and open back up the way a real sheet does.",
       "did": "Filmed real paper balls being crumpled, tossed and opened, and checked every version against them. Each sheet is a lined page with my handwriting, folded along random creases and rendered in 3D. The physics come from real paper-ball numbers: about 5 g, 7 cm across, a top falling speed near 5.5 m/s and a soft bounce. The trash can has solid walls, so a ball only goes in or out over the rim.",
-      "result": "Six idea balls you can toss, sink in the can, or click to unfold into a readable note. Labels shift so they never overlap, and balls settle instead of spinning forever. It took several rounds: the first versions looked like dented playdough.",
+      "result": "Idea balls you can toss, sink in the can, or click to unfold into a readable note. Labels shift so they never overlap, and balls settle instead of spinning forever. It took several rounds: the first versions looked like dented playdough.",
       "role": "Mine from idea to final call: the reference videos, every review round and the judgment on what looked real. Built with AI as my coding partner.",
       "next": "A few more throw and bounce tweaks, and my own doodles on the notes.",
       "image": "images/creative/paper-bin.jpg",
@@ -425,13 +425,121 @@ window.SITE = {
     story: { title: "21K followers, no ads", text: "An anime and humor TikTok I grew from zero by testing formats and watching what people shared. 21K followers and 1.6M likes." }
   },
 
-  // In the works: ideas I am building now. Visitors can toss them around and click to open.
-  // Add an idea anytime. When it's finished, move it up into "work" and it gets a folder.
+  // In the works: a curated set of ideas (keep it to five). Visitors toss them around and click to open.
+  // When one is finished, move it into "work" (e.g. Creative or Analytics & Product) and it gets a folder. Nothing moves on its own.
   // "label" is the short name written on the ball.
-  // "ball" and "unfold" are made by career/paper-sim/build.py: a 3D notebook page with this idea written on it,
-  // crumpled into the ball and opened again. Change an idea's words and rebuild so the page matches.
-  // "doodle": a photo of your own drawing for this idea (e.g. "images/doodles/airbnb.png"). Until then a simple line doodle shows.
+  // "ball" and "unfold" are made by career/paper-sim/build.py: clean notebook paper with the title in pencil,
+  // crumpled into the ball and opened again. Rebuild if you change a title. Everything else is live text laid on the lines.
+  // Writing on the note: "hook" (first thought), "notes" (3 short lines), "first" (smallest prototype), "stage".
+  //   stage is one of: "idea", "sketch", "prototype", "done". It gets circled on the note.
+  //   Back of the note (visitors tap "turn over"): "more" (the longer version), "aside" (a margin note), "fine" (fine print).
+  //   In any line, ~~word~~ is crossed out and __word__ is underlined in pencil.
+  // "doodle": a photo of your own sketch (e.g. "images/doodles/mybrain.png"). Until you add one, no doodle shows.
   ideas: [
+    {
+      title: "My Brain",
+      label: "My Brain",
+      category: "Personal AI, human and AI interaction",
+      hook: "What if an AI could organize my thoughts the way __I__ do?",
+      notes: [
+        "one chat where ChatGPT, Claude and Gemini work as a team",
+        "each task goes to the model that fits it best",
+        "it remembers my projects, so I never repeat myself"
+      ],
+      first: "a dashboard where you can watch tasks pass between agents",
+      stage: "prototype",
+      status: "Exploring, prototype in progress",
+      more: "My ideas live in ChatGPT, Claude, Gemini and my notes app, and none of them talk to each other. I want one playful, personal place that sends each task to the right tool and keeps every project's context, so I can go from idea to research to doing without starting over.",
+      aside: "an extension of my brain, ~~not~~ never another productivity app",
+      fine: "An experiment in progress, not a finished product.",
+      tools: ["AI models", "Agents", "Task routing"],
+      ball: "images/balls/crumple-mybrain.webp",
+      unfold: { path: "images/unfold/mybrain/f", fit: 0.9222, line: 2 }
+    },
+    {
+      title: "The Sims, but better",
+      label: "Sims, but better",
+      category: "Game design, player experience",
+      hook: "I love The Sims. I also notice ~~everything~~ a lot.",
+      notes: [
+        "before and after redesigns of moments that bug me",
+        "new mechanics and quality of life fixes",
+        "clickable mockups and short animations of each one"
+      ],
+      first: "one annoying interaction, redesigned and animated",
+      stage: "idea",
+      status: "Concept exploration",
+      more: "I want to design the features I wish existed without becoming a full-time mod developer. Each one starts with a real frustration from playing, then a better interface and a short demo of how it would feel. Some could grow into real mods someday.",
+      aside: "no mod skills required (yet)",
+      fine: "An independent fan concept. Not affiliated with or endorsed by Electronic Arts or Maxis.",
+      tools: ["Game design", "UX", "Mockups"],
+      ball: "images/balls/crumple-sims.webp",
+      unfold: { path: "images/unfold/sims/f", fit: 0.9083, line: 2 }
+    },
+    {
+      title: "Under the Hood",
+      label: "Under the Hood",
+      category: "Game design, interactive learning",
+      hook: "What if figuring out what's wrong with a car felt like a __game__?",
+      notes: [
+        "a warning light comes on and you hear a weird noise",
+        "you follow the clues instead of getting the answer",
+        "a garage to poke around in, with harder levels"
+      ],
+      first: "a dashboard with a few warning lights and one mystery",
+      stage: "idea",
+      status: "Early concept",
+      more: "Players learn how a car works by investigating: clickable warning lights, engine sounds, decision trees and a garage full of parts. Each symptom comes with what it might mean, and the game gives feedback on your reasoning. Browser first, then maybe Roblox.",
+      aside: "the check engine light, but make it fun",
+      fine: "An educational game idea. Not a substitute for a real mechanic.",
+      tools: ["Game design", "Simulation", "Decision trees"],
+      ball: "images/balls/crumple-underhood.webp",
+      unfold: { path: "images/unfold/underhood/f", fit: 0.8301, line: 2 }
+    },
+    {
+      title: "Operation: Play",
+      label: "Operation: Play",
+      category: "Game design, educational simulation",
+      hook: "What if learning anatomy felt like playing a __game__?",
+      notes: [
+        "a body you can explore, one system at a time",
+        "pick the right tool, then go step by step",
+        "feedback on every choice, explained as you play"
+      ],
+      first: "a small anatomy explorer or one simple procedure",
+      stage: "idea",
+      status: "Early concept",
+      more: "I want complex subjects to feel approachable and rewarding to explore: puzzle solving, simulation and short explanations built into the play, with cases that get trickier. I'll test single mechanics on their own before picking an engine. Roblox is an option, not the plan.",
+      aside: "steady hands not required",
+      fine: "A proposed educational game. Not medical training or clinical guidance.",
+      tools: ["Game design", "Simulation", "Learning design"],
+      ball: "images/balls/crumple-operation.webp",
+      unfold: { path: "images/unfold/operation/f", fit: 0.9699, line: 2 }
+    },
+    {
+      title: "The Last Drop",
+      label: "The Last Drop",
+      category: "Product and packaging design, UX",
+      hook: "Why is it so hard to use the last of something I already paid for?",
+      notes: [
+        "it started with my Hempz lotion: the pump quit, lotion still inside",
+        "show the problem, then redesign the package",
+        "weigh waste, accessibility and cost"
+      ],
+      first: "a 3D before and after of the bottle",
+      stage: "idea",
+      status: "Concept exploration",
+      more: "I don't need to manufacture anything. I want to show how I'd approach it as a product strategist: what's frustrating, what could change, and why it works for customers and the brand. Maybe a new bottle shape, a different pump, or a way to reach what's left.",
+      aside: "part one of a series on everyday annoyances",
+      fine: "An independent redesign concept. Not physically tested, and not affiliated with Hempz.",
+      tools: ["Product design", "3D mockups", "UX"],
+      ball: "images/balls/crumple-lastdrop.webp",
+      unfold: { path: "images/unfold/lastdrop/f", fit: 1.0681, line: 2 }
+    }
+  ],
+
+  // Old ideas, off the public page. Kept here (and their images stay in images/) in case one comes back.
+  ideasArchive: [
     {
       title: "Airbnb Pricing Dashboard",
       label: "Airbnb dashboard",
@@ -478,6 +586,7 @@ window.SITE = {
       unfold: { path: "images/unfold/certs/f", fit: 1.0681 }
     }
   ],
+
   // Notes beside the bin as it fills up: "at" = how many ideas are in the bin. Remove a line to turn it off.
   binNotes: [
     { at: 4, text: "Bin's full. Time to take out the trash, or finish one and file it." },

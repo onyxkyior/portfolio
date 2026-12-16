@@ -191,10 +191,12 @@ const CAP = '<svg class="cap-ic" viewBox="0 0 24 24" aria-hidden="true"><path d=
     const balls = items.map((it) => {
       const el = document.createElement('div');
       el.className = 'ball'; el.style.width = el.style.height = `${it.r * 2}px`;
-      el.innerHTML = `<div class="spin" style="background-image:url('${esc(it.src)}')"></div>${it.label ? `<span class="tag">${esc(it.label)}</span>` : ''}`;
+      el.innerHTML = `<div class="spin" style="background-image:url('${esc(it.src)}')"></div>`;
+      const tag = it.label ? Object.assign(document.createElement('span'), { className: 'tag', textContent: it.label }) : null;
+      if (tag) { tag.setAttribute('aria-hidden', 'true'); stage.appendChild(tag); }
       if (it.open) { el.tabIndex = 0; el.setAttribute('role', 'button'); el.setAttribute('aria-label', it.label ? `Open idea: ${it.label}` : 'Crumpled scrap'); }
       stage.appendChild(el);
-      return { ...it, el, spin: el.firstElementChild, tag: el.querySelector('.tag'), lift: 0, x: 0, y: -300, vx: 0, vy: 0, a: Math.random() * 6, w: 0, inside: false, held: false };
+      return { ...it, el, spin: el.firstElementChild, tag, lift: 0, x: 0, y: -300, vx: 0, vy: 0, a: Math.random() * 6, w: 0, inside: false, held: false };
     });
     // ---- physics of a crumpled paper ball ----
     // A sheet of printer paper weighs about 5 g; loosely crumpled it is about 7 cm across, with a drag
@@ -207,6 +209,7 @@ const CAP = '<svg class="cap-ic" viewBox="0 0 24 24" aria-hidden="true"><path d=
     const notes = (opts.notes || []).slice().sort((a, b) => b.at - a.at);
     const fullNote = binSvg && notes.length ? Object.assign(document.createElement('p'), { className: 'bin-full' }) : null;
     if (fullNote) { fullNote.setAttribute('aria-live', 'polite'); stage.appendChild(fullNote); }
+    if (document.fonts) document.fonts.ready.then(() => balls.forEach((b) => { b.tw = 0; }));   // label widths change once the handwriting font loads
     const measure = () => {
       const s = stage.getBoundingClientRect(); W = s.width; H = s.height;
       if (binSvg) { const b = binSvg.getBoundingClientRect(), k = b.width / 260; G = { cx: b.left - s.left + 130 * k, rim: b.top - s.top + 12 * k, floorIn: b.top - s.top + 290 * k, topHalf: 121 * k, botHalf: 93 * k, h: 278 * k }; PX = G.h / PH.binM; }
@@ -296,8 +299,8 @@ const CAP = '<svg class="cap-ic" viewBox="0 0 24 24" aria-hidden="true"><path d=
         const r = box(lift); placed.push(r);
         b.lift += (lift - b.lift) * .25;
         const shift = r[0] - (b.x - b.tw / 2);
-        b.tag.style.transform = `translate(calc(-50% + ${shift.toFixed(1)}px), ${(-4 - b.lift).toFixed(1)}px) rotate(${lift ? (i % 2 ? 3 : -5) : -3}deg)`;
-        b.tag.style.opacity = inBin && lift > b.th * 2 ? .55 : 1;
+        b.tag.style.transform = `translate(${(b.x + shift).toFixed(1)}px, ${(b.y - b.r - 4 - b.lift).toFixed(1)}px) translate(-50%, -100%) rotate(${lift ? (i % 2 ? 3 : -5) : -3}deg)`;
+        b.tag.style.opacity = inBin && lift > b.th * 3 ? .75 : 1;
       });
     }
     function step(t) {
@@ -328,10 +331,10 @@ const CAP = '<svg class="cap-ic" viewBox="0 0 24 24" aria-hidden="true"><path d=
     const wake = () => { if (!running) { running = true; last = performance.now(); requestAnimationFrame(step); } };
     let drag = null;
     stage.addEventListener('pointerdown', (e) => {
-      const el = e.target.closest('.ball'); if (!el) return;
-      const b = balls.find((x) => x.el === el), s = stage.getBoundingClientRect();
+      const el = e.target.closest('.ball, .tag'); if (!el) return;
+      const b = balls.find((x) => x.el === el || x.tag === el); if (!b) return; const s = stage.getBoundingClientRect();
       drag = { b, ox: e.clientX - s.left - b.x, oy: e.clientY - s.top - b.y, sx: e.clientX, sy: e.clientY, t: performance.now(), hist: [] };
-      balls.forEach((x) => { x.sleep = false; x.still = 0; }); b.held = true; b.vx = b.vy = 0; try { el.setPointerCapture(e.pointerId); } catch {} wake();
+      balls.forEach((x) => { x.sleep = false; x.still = 0; }); b.held = true; b.vx = b.vy = 0; try { b.el.setPointerCapture(e.pointerId); } catch {} wake();
     });
     stage.addEventListener('pointermove', (e) => {
       if (!drag) return; const s = stage.getBoundingClientRect(), b = drag.b, now = performance.now();
@@ -360,45 +363,30 @@ const CAP = '<svg class="cap-ic" viewBox="0 0 24 24" aria-hidden="true"><path d=
   }
 
 
-  // ---------- idea notes: torn notebook paper, handwritten, with a doodle ----------
-  // Placeholder line doodles. Put Jessica's own drawing in content.js "doodle" and it replaces these.
-  const DOODLES = {
-    house: '<path d="M14 62 L50 30 L86 62"/><path d="M22 56 V96 H78 V56"/><path d="M42 96 V74 H58 V96"/><path d="M96 92 L110 74 L122 82 L138 56 L150 64"/><path d="M144 54 L152 62 L150 52 Z"/><path d="M92 100 H156"/>',
-    survey: '<rect x="20" y="18" width="62" height="84" rx="6"/><path d="M38 14 H64 V24 H38 Z"/><path d="M30 42 l5 5 9-11"/><path d="M50 44 H72"/><path d="M30 64 l5 5 9-11"/><path d="M50 66 H72"/><path d="M30 86 h12"/><path d="M50 88 H72"/><path d="M96 60 c10 -6 16 -6 24 0"/><path d="M118 54 l4 6 -7 2"/><path d="M130 100 V76 M142 100 V62 M154 100 V84"/><path d="M124 100 H160"/>',
-    class: '<circle cx="34" cy="40" r="10"/><path d="M18 74 c2 -14 30 -14 32 0"/><circle cx="74" cy="40" r="10"/><path d="M58 74 c2 -14 30 -14 32 0"/><circle cx="114" cy="40" r="10"/><path d="M98 74 c2 -14 30 -14 32 0"/><path d="M28 92 l4 4 8 -9"/><path d="M68 92 l4 4 8 -9"/><path d="M108 90 l10 8 M118 90 l-10 8"/><path d="M140 30 l6 -8 M146 36 l9 -2 M136 22 l-1 -9"/>',
-    match: '<rect x="12" y="24" width="46" height="60" rx="4"/><path d="M22 40 H48 M22 52 H48 M22 64 H40"/><rect x="108" y="40" width="50" height="40" rx="5"/><path d="M122 40 V32 H144 V40"/><path d="M66 46 C80 34 92 34 102 46"/><path d="M96 40 l7 6 -9 3"/><path d="M102 66 C90 78 78 78 66 66"/><path d="M72 72 l-7 -6 9 -3"/><path d="M78 96 c4 -6 10 -6 14 0 c4 -6 10 -6 14 0 l-14 14 z"/>',
-    brain: '<path d="M60 92 C30 92 22 70 32 58 C20 48 30 26 48 30 C52 14 76 14 82 28 C98 20 118 34 110 50 C126 58 120 86 98 86 C94 96 72 100 60 92 Z"/><path d="M70 30 C66 44 78 48 72 62 C68 72 78 80 76 92"/><path d="M48 50 c8 0 10 8 18 6 M88 46 c-6 6 2 14 -6 18"/><path d="M130 30 l10 -10 M136 44 h14 M126 18 v-12"/>',
-    cert: '<rect x="16" y="20" width="96" height="66" rx="4"/><path d="M30 38 H98 M30 50 H86 M30 62 H70"/><circle cx="118" cy="80" r="16"/><path d="M110 94 l-6 20 10 -6 6 10 4 -18 M126 94 l6 20 -10 -6"/><path d="M112 80 l4 4 8 -9"/>'
-  };
-  const doodleFor = (d) => d.doodleKey || ({ 'Airbnb Pricing Dashboard': 'house', 'Qualtrics Results Tool': 'survey', 'Student Engagement Tracker': 'class', 'Hegi Match': 'match', 'My Brain': 'brain', 'New Certifications': 'cert' }[d.title]) || 'brain';
-  const torn = () => {
-    const top = [], bot = [], n = 34, rnd = (a, b) => a + Math.random() * (b - a);
-    for (let i = 0; i <= n; i++) top.push(`${(i / n * 100).toFixed(2)}% ${rnd(2, 12).toFixed(1)}px`);
-    for (let i = n; i >= 0; i--) bot.push(`${(i / n * 100).toFixed(2)}% calc(100% - ${rnd(1, 14).toFixed(1)}px)`);
-    return `polygon(${top.join(',')},${bot.join(',')})`;
-  };
-  const openNote = (d) => {
-    const doodle = real(d.doodle) ? `<img src="${esc(d.doodle)}" alt="Jessica's doodle of ${esc(d.title)}">`
-      : `<svg viewBox="0 0 170 120" aria-hidden="true"><g class="ink">${DOODLES[doodleFor(d)]}</g></svg>`;
-    const tools = (d.tools || []).join(', ');
-    open(`<div class="np-paper" style="clip-path:${torn()}">
-      <button class="x np-x" aria-label="Close">close x</button>
-      <div class="np-grid">
-        <div class="np-text">
-          <p class="np-status">${esc(d.status)}!</p>
-          <h3 class="np-title">${esc(d.title)}</h3>
-          <p class="np-body">${esc(d.note)}</p>
-          ${tools ? `<p class="np-tools">using: ${esc(tools)}</p>` : ''}
-          ${real(d.link) ? `<a class="np-link" href="${esc(d.link)}"${ext(d.link)}>${esc(d.linkLabel || 'Take a look')} &rarr;</a>` : ''}
-        </div>
-        <div class="np-doodle">${doodle}</div>
-      </div>
-      ${d.image ? `<img class="np-shot" src="${esc(d.image)}" alt="${esc(d.title)}">` : ''}
-    </div>`, 'note fromball');
-  };
+  // ---------- idea notes ----------
+  // The ball opens into a clean notebook page (images from career/paper-sim/build.py: only the title is in the image).
+  // Everything else is live handwriting laid on the ruled lines, so it stays sharp and big enough to read on a phone.
+  // ~~word~~ = crossed out, __word__ = pencil underline.
+  const ink = (t) => esc(t).replace(/~~(.+?)~~/g, '<s>$1</s>').replace(/__(.+?)__/g, '<u>$1</u>');
+  const STAGES = ['idea', 'sketch', 'prototype', 'done'];
+  const noteFront = (d, turn) => `
+    <p class="np-hook">${ink(d.hook || d.note || '')}</p>
+    ${(d.notes || []).length ? `<ul class="np-list">${d.notes.map((x) => `<li>${ink(x)}</li>`).join('')}</ul>` : ''}
+    ${d.first ? `<p class="np-first"><u>first test</u>: ${ink(d.first)}</p>` : ''}
+    ${real(d.link) ? `<a class="np-link" href="${esc(d.link)}"${ext(d.link)}>${esc(d.linkLabel || 'Take a look')} &rarr;</a>` : ''}
+    <div class="np-foot"><p class="np-stage" aria-label="Stage: ${esc(d.stage || 'idea')}">${STAGES.map((x) => `<span${x === (d.stage || 'idea') ? ' class="on"' : ''}>${x}</span>`).join('<i aria-hidden="true">&middot;</i>')}</p>${turn || ''}</div>`;
+  const hasBack = (d) => d.more || d.aside || d.fine || real(d.doodle);
+  const noteBack = (d, turn) => `
+    ${d.aside ? `<p class="np-aside">${ink(d.aside)}</p>` : ''}
+    ${d.more ? `<p class="np-more">${ink(d.more)}</p>` : ''}
+    ${real(d.doodle) ? `<img class="np-doodle" src="${esc(d.doodle)}" alt="Jessica's sketch for ${esc(d.title)}">` : ''}
+    ${d.fine ? `<p class="np-fine np-fine-gap">${esc(d.fine)}</p>` : ''}
+    <div class="np-foot np-foot-end">${turn || ''}</div>`;
+  // fallback when an idea has no paper images yet: a plain note in the sheet
+  const openNote = (d) => open(`<div class="np-paper"><button class="x np-x" aria-label="Close">&times; close</button>
+      <h3 class="np-title">${esc(d.title)}</h3><div class="np-text">${noteFront(d)}${hasBack(d) ? noteBack(d) : ''}</div></div>`, 'note fromball');
   // ---------- paper unfolding: the ball opens into its own page, which stays as the note ----------
-  // Frames, the final page and the ball all come from one 3D paper sheet (career/paper-sim/build.py).
-  const UF = Object.assign({ count: 16, ext: '.webp', ms: 1100, back: 520, fw: 480, fh: 680 }, S.unfold || {});
+  const UF = Object.assign({ count: 16, ext: '.webp', ms: 1000, back: 480, fw: 480, fh: 680, rows: 17, top: 0.9 }, S.unfold || {});
   const ufCache = {};
   const ufLoad = (cfg) => {
     if (!cfg || ufCache[cfg.path]) return ufCache[cfg && cfg.path];
@@ -408,26 +396,37 @@ const CAP = '<svg class="cap-ic" viewBox="0 0 24 24" aria-hidden="true"><path d=
   };
   new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); S.ideas.forEach((d, i) => setTimeout(() => ufLoad(d.unfold), i * 300)); } }).observe($('bin-stage'));
   const frameBox = () => {
-    let h = Math.min(innerHeight - 40, 960), w = h * UF.fw / UF.fh;
-    if (w > innerWidth - 16) { w = innerWidth - 16; h = w * UF.fh / UF.fw; }
+    let h = Math.min(innerHeight - 24, 980), w = h * UF.fw / UF.fh;
+    if (w > innerWidth - 12) { w = innerWidth - 12; h = w * UF.fh / UF.fw; }
     return { w, h, x: (innerWidth - w) / 2, y: (innerHeight - h) / 2 };
   };
   function openIdea(d, ball, angle) {
     const cfg = d.unfold, spin = ball && ball.querySelector('.spin');
     if (!cfg || !spin) return openNote(d);
-    const { fr, page } = ufLoad(cfg), n = fr.length, f = frameBox();
+    const { fr, page } = ufLoad(cfg), n = fr.length, f = frameBox(), back = hasBack(d);
     const layer = document.createElement('div'); layer.className = 'np-layer';
+    const style = () => { const b = frameBox(), g = b.h * 0.92 / UF.rows; return `left:${b.x}px;top:${b.y}px;width:${b.w}px;height:${b.h}px;--g:${g.toFixed(2)}px;--top:${UF.top}`; };
     layer.innerHTML = `<div class="np-dim"></div>
-      <div class="np-live" role="dialog" aria-modal="true" aria-label="${esc(d.title)}" style="left:${f.x}px;top:${f.y}px;width:${f.w}px;height:${f.h}px">
-        <img class="unfold" alt="" src="${fr[0].src}">
-        <div class="np-hot">
-          <button class="np-close">close x</button>
-          ${real(d.link) ? `<a class="np-go" href="${esc(d.link)}"${ext(d.link)}><span class="sr">${esc(d.linkLabel || 'Take a look')}</span></a>` : ''}
-          <div class="sr"><p>${esc(d.status || '')}</p><h3>${esc(d.title)}</h3><p>${esc(d.note)}</p>${(d.tools || []).length ? `<p>Using: ${esc(d.tools.join(', '))}</p>` : ''}</div>
+      <div class="np-live" role="dialog" aria-modal="true" aria-label="Idea: ${esc(d.title)}" style="${style()}">
+        <div class="np-face np-front">
+          <img class="unfold" alt="" src="${fr[0].src}">
+          <div class="np-hot">
+            <button class="np-close" aria-label="Close note">&times; close</button>
+            <h3 class="sr">${esc(d.title)}</h3>
+            <div class="np-text" style="--line:${cfg.line || 2}">${noteFront(d, back ? '<button class="np-turn">turn over &#8631;</button>' : '')}</div>
+          </div>
         </div>
+        ${back ? `<div class="np-face np-back" inert>
+          <img class="unfold" alt="" src="${cfg.path.replace(/f$/, 'back') + UF.ext}">
+          <div class="np-hot">
+            <button class="np-close" aria-label="Close note">&times; close</button>
+            <h3 class="sr">${esc(d.title)}, back of the note</h3>
+            <div class="np-text np-text-back" style="--line:1">${noteBack(d, '<button class="np-turn">&#8630; turn back</button>')}</div>
+          </div>
+        </div>` : ''}
       </div>`;
     document.body.appendChild(layer);
-    const img = layer.querySelector('.unfold'), live = layer.querySelector('.np-live');
+    const live = layer.querySelector('.np-live'), img = live.querySelector('.np-front .unfold');
     // start exactly where the ball sits: same size, same spot, same turn
     const r = spin.getBoundingClientRect(), k = spin.offsetWidth / (f.w * (cfg.fit || 0.9));
     const from = `translate(${r.left + r.width / 2 - (f.x + f.w / 2)}px, ${r.top + r.height / 2 - (f.y + f.h / 2)}px) rotate(${angle || 0}rad) scale(${k})`;
@@ -443,31 +442,50 @@ const CAP = '<svg class="cap-ic" viewBox="0 0 24 24" aria-hidden="true"><path d=
       requestAnimationFrame(tick);
     };
     const anim = !reduce && Element.prototype.animate;
-    const finish = () => { if (page.complete && page.naturalWidth) img.src = page.src; else page.onload = () => { img.src = page.src; }; layer.classList.add('ready'); layer.querySelector('.np-close').focus({ preventScroll: true }); };
+    const face = () => live.querySelector(live.classList.contains('flip') ? '.np-back' : '.np-front');
+    const finish = () => { if (page.complete && page.naturalWidth) img.src = page.src; else page.onload = () => { img.src = page.src; }; layer.classList.add('ready'); face().querySelector('.np-close').focus({ preventScroll: true }); };
     if (anim) {
       img.animate([{ transform: from }, { transform: 'none', offset: .45 }, { transform: 'none' }], { duration: UF.ms, easing: 'cubic-bezier(.3,.7,.3,1)', fill: 'forwards' });
       play(1, UF.ms, finish);
     } else { img.src = fr[n - 1].src; finish(); }
+    const flip = (on) => {
+      live.classList.toggle('flip', on);
+      live.querySelector('.np-front').inert = on; const bk = live.querySelector('.np-back'); if (bk) bk.inert = !on;
+      setTimeout(() => face().querySelector('.np-turn').focus({ preventScroll: true }), reduce ? 0 : 320);
+    };
     let closing = false;
     const close = () => {
-      if (closing) return; closing = true; layer.classList.remove('ready'); layer.classList.add('closing');
-      const end = () => { layer.remove(); ball.style.visibility = ''; ball.focus({ preventScroll: true }); removeEventListener('keydown', key); };
+      if (closing) return; closing = true;
+      if (live.classList.contains('flip')) { live.classList.add('nofx'); flip(false); }
+      layer.classList.remove('ready'); layer.classList.add('closing');
+      const end = () => { layer.remove(); ball.style.visibility = ''; ball.focus({ preventScroll: true }); removeEventListener('keydown', key); removeEventListener('resize', fit); };
       if (!anim) return end();
       img.src = fr[n - 1].src;
       img.animate([{ transform: 'none' }, { transform: 'none', offset: .5 }, { transform: from }], { duration: UF.back, easing: 'cubic-bezier(.5,0,.7,.4)', fill: 'forwards' });
       play(-1, UF.back, end);
     };
-    const key = (e) => { if (e.key === 'Escape') close(); };
-    addEventListener('keydown', key);
-    layer.querySelector('.np-close').addEventListener('click', close);
-    layer.querySelector('.np-dim').addEventListener('click', close);
+    // keep keyboard focus inside the note
+    const key = (e) => {
+      if (e.key === 'Escape') return close();
+      if (e.key !== 'Tab') return;
+      const els = [...face().querySelectorAll('button, a[href]')]; if (!els.length) return;
+      const i = els.indexOf(document.activeElement);
+      if (e.shiftKey && i <= 0) { e.preventDefault(); els[els.length - 1].focus(); }
+      else if (!e.shiftKey && (i === els.length - 1 || i < 0)) { e.preventDefault(); els[0].focus(); }
+    };
+    const fit = () => { if (!closing) live.setAttribute('style', style()); };
+    addEventListener('keydown', key); addEventListener('resize', fit);
+    layer.querySelectorAll('.np-close').forEach((b) => b.addEventListener('click', close));
+    layer.querySelectorAll('.np-turn').forEach((b) => b.addEventListener('click', () => flip(!live.classList.contains('flip'))));
+    const t0 = performance.now();
+    layer.querySelector('.np-dim').addEventListener('click', () => { if (performance.now() - t0 > 600) close(); });
   }
 
   const spots = [.09, .27, .73, .91, .44, .57];
   // Phones get a zoomed-out bin: smaller balls (the can shrinks in CSS, and the physics scale with it).
   const binScale = ($('bin-stage')?.offsetWidth || 1000) < 640 ? 0.78 : 1;
   const binItems = [
-    ...S.ideas.map((d, i) => ({ src: d.ball || ballSrc(S.scraps[i]), r: (S.ideas.length > 4 ? 64 : 70) * binScale, label: d.label || d.title, at: spots[i % spots.length], open() { openIdea(d, this.el, this.a); } })),
+    ...S.ideas.map((d, i) => ({ src: d.ball || ballSrc(S.scraps[i]), r: (S.ideas.length > 4 ? 64 : 70) * binScale * (binScale < 1 ? .86 : 1), label: d.label || d.title, at: spots[i % spots.length], open() { openIdea(d, this.el, this.a); } })),
     ...S.scraps.slice(0, 9).map((n, i) => ({ src: ballSrc(n), r: (34 + (i % 3) * 5) * binScale, inBin: i < 7, at: i >= 7 ? [.42, .6][i - 7] : null }))
   ];
   pit($('bin-stage'), binItems, { bin: $('bin'), notes: S.binNotes || [] });
@@ -531,7 +549,7 @@ const CAP = '<svg class="cap-ic" viewBox="0 0 24 24" aria-hidden="true"><path d=
       `${w.title}: ${w.role ? w.role + ' ' : ''}${w.stat ? 'Result: ' + w.stat + '.' : ''}`));
     (S.experience || []).forEach((e) => f(`experience job worked ${e.role} ${e.org}`, `${e.role}, ${e.org} (${e.dates}). ${(e.points || [e.point || '']).join(' ')}`));
     (S.education || []).forEach((e) => f(`education degree school study studying ${e.degree} ${e.school}`, `${e.degree}, ${e.school} (${e.dates}).`));
-    (S.ideas || []).forEach((d) => f(`idea ideas building working on next ${d.title} ${(d.tools || []).join(' ')}`, `${d.title} (${(d.status || '').toLowerCase()}): ${d.note}`));
+    (S.ideas || []).forEach((d) => f(`idea ideas building working on next ${d.title} ${(d.tools || []).join(' ')}`, `${d.title} (an idea, ${(d.status || '').toLowerCase()}): ${d.hook || d.note || ''} ${(d.notes || []).join('. ')}. ${d.fine || ''}`));
     if (S.studio) f('studio onyx design brand creative clients agency', `Studio Onyx is ${S.firstName}'s design studio: brands, websites, campaigns and events for real clients. Open the Studio Onyx folder to see the work.`);
     return F;
   })();
