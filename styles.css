@@ -454,3 +454,9 @@ h3 .grad-cap { display:inline-block; font-size:.6em; margin-left:.25em; transfor
 .np-paper .np-title { margin:0 0 0; font:400 1.9rem/36px var(--hand); }
 .np-paper .np-text { position:static; font-size:1.25rem; line-height:36px; }
 .np-paper .np-x { position:absolute; top:10px; right:14px; font:400 1rem var(--hand); background:none; border:0; color:#666; }
+.gallery .gfig { margin:0; }
+.gallery .gfig img { height:auto; }
+.gallery .gfig figcaption { font:500 .82rem/1.4 var(--sans); color:var(--gray); margin-top:6px; }
+.gallery.slides .gfig img { border:1px solid var(--line); border-radius:8px; }
+.gallery.slides .gfig img[src*="paper-note"], .gallery.slides .gfig img[src*="paper-back"] { max-width:520px; display:block; margin:0 auto; }
+.gallery.slides .gfig figcaption { text-align:center; }

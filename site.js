@@ -66,9 +66,9 @@ const CAP = '<svg class="cap-ic" viewBox="0 0 24 24" aria-hidden="true"><path d=
   }
   function caseView(pi, fi) {
     const p = S.work[pi];
-    const facts = (p.category === 'Certifications' ? [['Issued by', p.issuer], ['State', p.state], ['Status', p.status], [p.license ? 'Issued' : 'Earned', p.date], ['What it covers', p.problem]] : [['The question', p.problem], ['What I did', p.did], ['Result', p.result], ['My role', p.role], ['Coming next', p.next]]).filter(([, v]) => real(v))
+    const facts = (p.category === 'Certifications' ? [['Issued by', p.issuer], ['State', p.state], ['Status', p.status], [p.license ? 'Issued' : 'Earned', p.date], ['What it covers', p.problem]] : [['The question', p.problem], ['What I did', p.did], ['Result', p.result], ['What changed', p.update], ['My role', p.role], ['Coming next', p.next]]).filter(([, v]) => real(v))
       .map(([k, v]) => `<div class="fact"><h4>${k}</h4><p>${esc(v)}</p></div>`).join('');
-    const gal = (p.gallery || []).length ? `<div class="gallery ${esc(p.galleryStyle || '')}">${p.gallery.map((g) => `<img src="${esc(g)}" alt="${esc(p.title)}" loading="lazy">`).join('')}</div>` : '';
+    const gal = (p.gallery || []).length ? `<div class="gallery ${esc(p.galleryStyle || '')}">${p.gallery.map((g) => typeof g === 'string' ? `<img src="${esc(g)}" alt="${esc(p.title)}" loading="lazy">` : `<figure class="gfig"><img src="${esc(g.src)}" alt="${esc(g.caption || p.title)}" loading="lazy"><figcaption>${esc(g.caption || '')}</figcaption></figure>`).join('')}</div>` : '';
     const media = gal ? `<div class="case-media">${gal}</div>` : p.embed ? `<div class="case-media"><iframe src="${esc(p.embed)}?:showVizHome=no&:embed=true" loading="lazy" title="${esc(p.title)}"></iframe></div>`
       : real(p.image) ? `<div class="case-media"><img src="${esc(p.image)}" alt="${esc(p.title)}"></div>` : '';
     open(`<div class="sheet-pad"><div class="sheet-bar"><span class="crumb"><button data-back="${fi}">${esc(S.folders[fi].short || S.folders[fi].name)}</button> / ${esc(p.title)}</span><button class="x">Close</button></div>
