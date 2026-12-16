@@ -169,8 +169,8 @@ em { font-family:var(--serif); font-style:italic; font-weight:400; font-stretch:
 .ball { position:absolute; left:0; top:0; will-change:transform; cursor:grab; z-index:2; }
 .ball:active { cursor:grabbing; }
 .ball .spin { width:100%; height:100%; background-size:contain; background-repeat:no-repeat; filter:drop-shadow(0 10px 10px rgba(60,40,20,.25)); }
-.ball .tag { position:absolute; left:50%; bottom:100%; transform:translate(-50%, -4px) rotate(-3deg); white-space:nowrap; font:400 1.15rem var(--hand); pointer-events:none; }
-.ball .tag::after { content:""; display:block; height:2px; background:var(--accent); border-radius:2px; margin-top:-4px; }
+.stage > .tag { position:absolute; left:0; top:0; z-index:6; white-space:nowrap; font:400 1.15rem var(--hand); cursor:pointer; padding:2px 2px 0; will-change:transform; }
+.stage > .tag::after { content:""; display:block; height:2px; background:var(--accent); border-radius:2px; margin-top:-4px; }
 
 /* idea note */
 
@@ -280,28 +280,6 @@ em { font-family:var(--serif); font-style:italic; font-weight:400; font-stretch:
 .sheet.note { width:min(720px, calc(100vw - 24px)); background:transparent; box-shadow:none; overflow-y:auto; overflow-x:hidden; border-radius:0; padding:12px; }
 .sheet.note[open] { animation:paperpop .34s cubic-bezier(.2,.9,.3,1.25); }
 @keyframes paperpop { from { opacity:0; transform:scale(.55) rotate(-7deg); } 70% { opacity:1; transform:scale(1.02) rotate(.6deg); } to { transform:scale(1) rotate(-.8deg); } }
-.np-paper { position:relative; padding:58px 40px 46px 92px; color:#1f2a44; font-family:var(--hand); filter:drop-shadow(0 18px 28px rgba(0,0,0,.28));
-  background:
-    radial-gradient(circle 7px at 50% 20px, rgba(30,30,30,.55) 0 6px, transparent 7px) 0 0 / 56px 40px repeat-x,
-    linear-gradient(to right, transparent 70px, #e59b9b 70px 71.5px, transparent 71.5px 75px, #e59b9b 75px 76.5px, transparent 76.5px),
-    repeating-linear-gradient(to bottom, transparent 0 35px, #a9c6e8 35px 36px) 0 52px / 100% calc(100% - 52px) no-repeat,
-    #fbfbf8;
-  }
-.np-paper::before { content:""; position:absolute; inset:0; background:url(images/balls/crumple-sheet.jpg) center / cover; mix-blend-mode:multiply; opacity:.3; filter:blur(1.5px); pointer-events:none; }
-.np-x { position:absolute; top:22px; right:26px; font:400 1.05rem var(--hand); background:none; border:0; padding:2px 6px; color:#1f2a44; z-index:2; }
-.np-x:hover { text-decoration:underline; }
-.np-grid { position:relative; display:grid; grid-template-columns:1fr 160px; gap:18px; align-items:start; }
-.np-status { margin:0; font-size:1.1rem; line-height:36px; color:var(--accent); font-weight:400; transform:rotate(-2deg); transform-origin:left; }
-.sheet .np-title { margin:0; font:400 1.75rem/72px var(--hand); letter-spacing:0; }
-.np-body { margin:0; font-size:1.18rem; line-height:36px; }
-.np-tools { margin:0; font-size:1.02rem; line-height:36px; color:#4a5878; }
-.np-link { display:inline-block; font-size:1.15rem; line-height:36px; color:var(--accent); font-weight:400; text-decoration:underline wavy; text-underline-offset:5px; }
-.np-doodle { padding-top:36px; transform:rotate(3deg); }
-.np-doodle svg { width:100%; height:auto; overflow:visible; }
-.np-doodle .ink { fill:none; stroke:#1f2a44; stroke-width:2.6; stroke-linecap:round; stroke-linejoin:round; }
-.np-doodle img { width:100%; mix-blend-mode:multiply; }
-.np-shot { position:relative; display:block; width:100%; margin-top:26px; border:6px solid #fff; box-shadow:0 6px 18px rgba(0,0,0,.18); transform:rotate(1deg); }
-@media (max-width:640px) { .np-paper { padding:52px 18px 40px 56px; background-position:0 0, -24px 0, 0 52px, 0 0; } .np-grid { grid-template-columns:1fr; } .np-doodle { width:150px; padding-top:0; } .sheet .np-title { font-size:1.7rem; line-height:36px; margin:18px 0; } }
 #work-intro b { display:inline-block; font:400 1.35rem/1.5 var(--hand); transform:rotate(-1.5deg); transform-origin:left; }
 .file .meta .stat { display:block; margin:4px 0 2px; font:400 1.25rem/1.2 var(--display); color:var(--accent); }
 .stat-big { margin:-4px 0 12px; font:400 clamp(1.5rem, 2.6vw, 2.1rem)/1.15 var(--display); color:var(--accent); }
@@ -315,20 +293,12 @@ em { font-family:var(--serif); font-style:italic; font-weight:400; font-stretch:
 /* bin in two layers so balls sit inside it */
 .bin { z-index:1; }
 .bin.front { z-index:3; }
-.ball .tag { transition:opacity .2s; }
+.stage > .tag { transition:opacity .2s; }
 /* the unfolded page is the note itself */
 .np-layer { position:fixed; inset:0; z-index:9998; }
 .np-dim { position:absolute; inset:0; background:rgba(30,30,34,.42); backdrop-filter:blur(3px); animation:npdim .5s ease both; }
 .np-layer.closing .np-dim { animation:npdimout .5s ease both; }
 @keyframes npdim { from { opacity:0 } } @keyframes npdimout { to { opacity:0 } }
-.np-live { position:absolute; }
-.np-live .unfold { position:absolute; inset:0; z-index:1; width:100%; height:100%; object-fit:contain; filter:drop-shadow(0 18px 26px rgba(0,0,0,.3)); }
-.np-hot { position:absolute; z-index:2; top:4%; bottom:4%; left:50%; aspect-ratio:63/89; transform:translateX(-50%); max-width:96%; opacity:0; pointer-events:none; transition:opacity .25s; }
-.np-layer.ready .np-hot { opacity:1; pointer-events:auto; }
-.np-close { position:absolute; right:3%; top:4.6%; font:400 clamp(.85rem, 2.2vh, 1.15rem) var(--hand); color:#1f2a44; background:none; border:0; padding:2px 8px; text-decoration:underline; text-decoration-color:var(--accent); text-underline-offset:4px; border-radius:6px; cursor:pointer; }
-.np-close:hover, .np-close:focus-visible { color:var(--accent); outline:2px solid var(--accent); outline-offset:2px; }
-.np-go { position:absolute; left:12%; top:90%; width:62%; height:7%; border-radius:6px; }
-.np-go:hover, .np-go:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
 .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
 /* Studio Onyx side notes are margin notes too */
 .vol-head p { font-family:var(--hand); font-weight:400; font-size:clamp(1.05rem, 1.45vw, 1.25rem); line-height:1.55; color:#3a3f55; transform:rotate(-1.2deg); transform-origin:left bottom; }
@@ -395,7 +365,7 @@ em { font-family:var(--serif); font-style:italic; font-weight:400; font-stretch:
 @media (max-width: 640px) {
   .stage { height:400px; }
   .bin { width:150px; height:173px; bottom:18px; }
-  .ball .tag { font-size:.85rem; }
+  .stage > .tag { font-size:.9rem; }
   .hint { font-size:1.05rem; left:20px; top:16px; }
 }
 
@@ -438,3 +408,49 @@ h3 .grad-cap { display:inline-block; font-size:.6em; margin-left:.25em; transfor
 .folder .peek .doc i { display:block; flex:none; height:3px; border-radius:2px; background:#e3e3e3; }
 .folder .peek .doc i:last-child { width:60%; }
 @media (max-width:640px) { .folder .peek .doc { padding:5px; gap:3px; } .folder .peek .doc b { font-size:.42rem; } .folder .peek .doc i { height:2px; } }
+
+/* ---------- idea note: a clean notebook page with pencil writing ----------
+   --g is the height of one ruled line (set by site.js from the page size), so the writing always sits on the lines
+   and grows with the page. Graphite: #333 for writing, #666 for side notes. */
+.np-layer { perspective:2200px; }
+.np-live { position:absolute; transform-style:preserve-3d; transition:transform .55s cubic-bezier(.3,.7,.3,1); }
+.np-live.flip { transform:rotateY(180deg); }
+.np-live.nofx { transition:none; }
+.np-face { position:absolute; inset:0; backface-visibility:hidden; -webkit-backface-visibility:hidden; }
+.np-back { transform:rotateY(180deg); }
+.np-live .unfold { position:absolute; inset:0; z-index:1; width:100%; height:100%; object-fit:contain; filter:drop-shadow(0 14px 22px rgba(0,0,0,.22)); }
+.np-hot { position:absolute; z-index:2; top:4%; bottom:4%; left:50%; aspect-ratio:63/89; transform:translateX(-50%); max-width:100%; opacity:0; pointer-events:none; transition:opacity .3s; color:#333; font-family:var(--hand); }
+.np-layer.ready .np-hot { opacity:1; pointer-events:auto; }
+.np-close { position:absolute; right:1.6%; top:calc(var(--g) * .62); z-index:3; font:400 max(13px, calc(var(--g) * .4)) / 1 var(--hand); color:#666; background:none; border:0; padding:4px 6px; cursor:pointer; border-radius:4px; }
+.np-close:hover, .np-close:focus-visible { color:#333; outline:2px solid var(--accent); outline-offset:1px; }
+.np-text { position:absolute; left:11.5%; right:5%; top:calc(var(--g) * (var(--top) + var(--line) - 1) + var(--g) * .02); bottom:calc(var(--g) * .3);
+  overflow-y:auto; overscroll-behavior:contain; scrollbar-width:thin; font-size:calc(var(--g) * .6); line-height:var(--g); }
+.np-text p, .np-text ul { margin:0; }
+.np-text s { text-decoration-thickness:.09em; text-decoration-color:#444; color:#666; }
+.np-text u { text-decoration-thickness:.07em; text-underline-offset:.16em; text-decoration-color:#555; }
+.np-list { list-style:none; padding:0; }
+.np-list li { padding-left:1.1em; position:relative; }
+.np-list li::before { content:"-"; position:absolute; left:.25em; }
+.np-first { color:#333; }
+.np-foot-end { justify-content:flex-end; margin-top:0 !important; }
+.np-fine-gap { margin-top:var(--g) !important; }
+.np-foot { display:flex; align-items:baseline; justify-content:space-between; gap:.5em; margin-top:var(--g); }
+.np-more + .np-foot, .np-doodle + .np-foot { margin-top:var(--g); }
+.np-stage { font-size:calc(var(--g) * .46); color:#666; white-space:nowrap; }
+.np-stage i { font-style:normal; margin:0 .3em; color:#999; }
+.np-stage .on { color:#333; position:relative; }
+.np-stage .on::after { content:""; position:absolute; left:-.4em; right:-.45em; top:-.05em; bottom:-.2em; border:2px solid var(--accent); border-radius:52% 44% 56% 42% / 58% 46% 54% 44%; transform:rotate(-3deg); }
+.np-turn, .np-link { display:inline-block; flex:none; white-space:nowrap; font:400 calc(var(--g) * .5) / var(--g) var(--hand); color:#333; background:none; border:0; padding:0 4px; cursor:pointer; text-decoration:underline; text-decoration-color:var(--accent); text-decoration-thickness:2px; text-underline-offset:.2em; border-radius:4px; }
+.np-link { color:var(--accent); }
+.np-turn:hover, .np-turn:focus-visible, .np-link:focus-visible { outline:2px solid var(--accent); outline-offset:1px; }
+.np-aside { display:block; font-size:calc(var(--g) * .48); color:#666; transform:rotate(-2deg); transform-origin:left; padding-right:12%; }
+.np-more { color:#333; }
+.np-fine { font-size:calc(var(--g) * .4); color:#666; }
+.np-text-back { left:5%; right:11.5%; }
+.np-doodle { display:block; max-width:60%; max-height:calc(var(--g) * 4); margin:calc(var(--g) * .5) 0 0 auto; mix-blend-mode:multiply; filter:grayscale(1) contrast(1.1); transform:rotate(2deg); }
+@media (prefers-reduced-motion: reduce) { .np-live { transition:none; } }
+/* fallback note (an idea without paper images) */
+.np-paper { --g:36px; --top:0; --line:1; position:relative; padding:28px 28px 28px 64px; color:#333; font-family:var(--hand); background:repeating-linear-gradient(to bottom, transparent 0 35px, #bed0e2 35px 36px) 0 64px / 100% calc(100% - 64px) no-repeat, linear-gradient(to right, transparent 46px, #eeb6b6 46px 48px, transparent 48px), #fdfcf9; box-shadow:0 14px 26px rgba(0,0,0,.2); }
+.np-paper .np-title { margin:0 0 0; font:400 1.9rem/36px var(--hand); }
+.np-paper .np-text { position:static; font-size:1.25rem; line-height:36px; }
+.np-paper .np-x { position:absolute; top:10px; right:14px; font:400 1rem var(--hand); background:none; border:0; color:#666; }
