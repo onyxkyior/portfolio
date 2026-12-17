@@ -428,7 +428,7 @@ window.SITE = {
     story: { title: "21K followers, no ads", text: "An anime and humor TikTok I grew from zero by testing formats and watching what people shared. 21K followers and 1.6M likes." }
   },
 
-  // In the works: a curated set of ideas (six for now; keep it small). Visitors toss them around and click to open.
+  // In the works: a curated set of ideas (seven for now; keep it small). Visitors toss them around and click to open.
   // When one is finished, move it into "work" (e.g. Creative or Analytics & Product) and it gets a folder. Nothing moves on its own.
   // "label" is the short name written on the ball.
   // "ball" and "unfold" are made by career/paper-sim/build.py: clean notebook paper with the title in pencil,
@@ -518,6 +518,28 @@ window.SITE = {
       tools: ["Game design", "Simulation", "Learning design"],
       ball: "images/balls/crumple-operation.webp",
       unfold: { path: "images/unfold/operation/f", fit: 0.9699, line: 2 }
+    },
+    {
+      title: "Reimagining WorkInTexas",
+      label: "WorkInTexas",
+      category: "UX research, product strategy, prototyping",
+      hook: "Texas's job site should make finding work ~~harder~~ easier. Discovery is done.",
+      notes: [
+        "audit the public site and log every pain point",
+        "compare it with other state and private job sites",
+        "redesign search, register and apply"
+      ],
+      first: "a clickable search, register and apply flow",
+      stage: "sketch",
+      status: "Discovery done, prototype next",
+      more: "My own audit and redesign concept of WorkInTexas.com. I document what slows job seekers down, back every claim with evidence or label it an assumption, and then prototype search, register and apply in React with made-up data. No invented numbers: where a baseline is missing, it says so.",
+      aside: "Every finding gets a label: verified, assumption or hypothesis.",
+      fine: "An independent concept. Unofficial and not affiliated with or endorsed by the Texas Workforce Commission. Uses made-up data only.",
+      tools: ["UX research", "Product strategy", "React", "TypeScript"],
+      link: "https://github.com/onyxkyior/workintexas-reimagined",
+      linkLabel: "Follow the work on GitHub",
+      ball: "images/balls/crumple-workintexas.webp",
+      unfold: { path: "images/unfold/workintexas/f", fit: 0.9699, line: 3 }
     },
     {
       title: "Summer '26",
