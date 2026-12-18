@@ -1,12 +1,11 @@
-// "Ask about me" chat. Answers only from knowledge.md, using Claude.
-// Needs ANTHROPIC_API_KEY in Vercel settings (Settings > Environment Variables). Never put the key in code.
-// Without a key, or if the API fails, it falls back to quoting the closest lines from knowledge.md.
+// "Ask about me" chat. Answers only from knowledge.md, using Google Gemini (free tier).
+// Needs GEMINI_API_KEY in Vercel settings (Settings > Environment Variables). Free key from aistudio.google.com. Never put the key in code.
+// If the main model is busy it tries a lighter one. Without a key, or if both fail, it quotes the closest lines from knowledge.md.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import Anthropic from '@anthropic-ai/sdk';
 
 const KNOWLEDGE = readFileSync(join(process.cwd(), 'knowledge.md'), 'utf8');
-const MODEL = process.env.CLAUDE_MODEL || 'claude-opus-5-5';
+const MODELS = [process.env.GEMINI_MODEL || 'gemini-flash-latest', 'gemini-flash-lite-latest'];
 const hits = new Map(); // simple per-visitor limit
 
 const RULES = `You are the assistant on Jessica Ogwuru's portfolio website. Visitors are usually recruiters and hiring managers.
@@ -44,28 +43,32 @@ export default async function handler(req, res) {
   const history = Array.isArray(body.history) ? body.history.slice(-6) : [];
   if (!question) return res.status(400).json({ error: 'Ask a question' });
 
-  if (!process.env.ANTHROPIC_API_KEY) return res.json({ answer: fallback(question), mode: 'offline' });
-  try {
-    const client = new Anthropic();
-    const messages = [...history.map((m) => ({ role: m.role === 'user' ? 'user' : 'assistant', content: String(m.text).slice(0, 1000) })),
-      { role: 'user', content: question }];
-    while (messages.length && messages[0].role !== 'user') messages.shift();
-    const r = await client.beta.messages.create({
-      model: MODEL,
-      max_tokens: 1500,
-      betas: ['server-side-fallback-2026-07-01'],
-      fallbacks: 'default',
-      output_config: { effort: 'low' },
-      system: [{ type: 'text', text: `${RULES}\n\nKNOWLEDGE:\n${KNOWLEDGE}`, cache_control: { type: 'ephemeral' } }],
-      messages
-    });
-    if (r.stop_reason === 'refusal') throw new Error('refusal');
-    const answer = r.content.filter((blk) => blk.type === 'text').map((blk) => blk.text).join('').trim();
-    if (!answer) throw new Error('empty');
-    return res.json({ answer: answer.replace(/\s*[—–]\s*/g, ', '), mode: 'ai' });
-  } catch (e) {
-    if (e instanceof Anthropic.APIError) console.error(`Claude API ${e.status}:`, e.message); else console.error(e.message);
-    const why = String(e.message || 'error').replace(/sk-[A-Za-z0-9_-]+/g, '').slice(0, 160);
-    return res.json({ answer: fallback(question), mode: 'offline', why });
+  const key = process.env.GEMINI_API_KEY;
+  if (!key) return res.json({ answer: fallback(question), mode: 'offline', why: 'no GEMINI_API_KEY' });
+  const contents = [...history.map((m) => ({ role: m.role === 'user' ? 'user' : 'model', parts: [{ text: String(m.text).slice(0, 1000) }] })),
+    { role: 'user', parts: [{ text: question }] }];
+  while (contents.length && contents[0].role !== 'user') contents.shift();
+  const why = [];
+  for (const model of MODELS) {
+    try {
+      const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', 'x-goog-api-key': key },
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: `${RULES}\n\nKNOWLEDGE:\n${KNOWLEDGE}` }] },
+          contents,
+          generationConfig: { maxOutputTokens: 2048, temperature: 0.3 }
+        })
+      });
+      if (!r.ok) throw new Error(`Gemini ${r.status}: ${(await r.text()).slice(0, 120)}`);
+      const data = await r.json();
+      const answer = (data.candidates?.[0]?.content?.parts || []).filter((p) => !p.thought).map((p) => p.text || '').join('').trim();
+      if (!answer) throw new Error(`empty (${data.candidates?.[0]?.finishReason || 'no candidate'})`);
+      return res.json({ answer: answer.replace(/\s*[—–]\s*/g, ', '), mode: 'ai' });
+    } catch (e) {
+      console.error(model, e.message);
+      why.push(`${model}: ${String(e.message || 'error').replace(/AIza[A-Za-z0-9_-]+/g, '')}`);
+    }
   }
+  return res.json({ answer: fallback(question), mode: 'offline', why: why.join(' | ').slice(0, 240) });
 }
