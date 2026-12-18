@@ -117,6 +117,7 @@ window.SITE = {
   status: "Looking for full-time analyst roles in marketing, insights and strategy from summer 2027. Open to relocating",
   location: "Dallas, TX", // only used for the clock; the site does not say where you live
   email: "jogwuru@smu.edu",
+  phone: "708 625-6917",
   linkedin: "https://www.linkedin.com/in/jessica-ogwuru/",
   github: "https://github.com/onyxkyior",
   tableau: "[Tableau Public profile link]",

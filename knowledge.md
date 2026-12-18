@@ -10,7 +10,7 @@ The chat answers ONLY from this file. Add a line here and the chat knows it.
 - What Jessica does best: takes a business problem and answers it with a data-backed campaign or feature, and digs into underperforming campaigns or features to find out why and recommend changes. A creative who generates ideas, learns in free time, understands business problems, and already understands data.
 - Why marketing analytics: a marketing degree and years of hands-on marketing work, plus graduate training in analytics. Jessica wants to answer marketing questions with data.
 - Pronouns: she, he and they. Refer to Jessica by name.
-- Contact: jogwuru@smu.edu, LinkedIn linkedin.com/in/jessica-ogwuru. Resume is downloadable on this site.
+- Contact: jogwuru@smu.edu (phone: 708 625-6917), LinkedIn linkedin.com/in/jessica-ogwuru. Resume is downloadable on this site.
 
 ## Education
 - MS Business Analytics, SMU Cox School of Business, graduating May 2027. Business Analytics Scholar (her SMU Cox scholarship title), Cox Graduate Honors Council, Cox Graduate Business Ambassador.

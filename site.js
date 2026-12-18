@@ -119,7 +119,7 @@ const CAP = '<svg class="cap-ic" viewBox="0 0 24 24" aria-hidden="true"><path d=
   $('edu').innerHTML = S.education.map((e) => `<li><span class="when">${esc(e.dates)}</span><div><strong>${lk(e.degree, e.degreeLink)}</strong><span class="org">${lk(e.school, e.schoolLink)}</span>${e.note ? `<span class="edu-note">${esc(e.note)}</span>` : ''}</div></li>`).join('');
   $('email').href = `mailto:${S.email}`; $('email').textContent = S.email;
   $('foot-cols').innerHTML = `<div><span>Elsewhere</span>${[[S.linkedin, 'LinkedIn'], [S.github, 'GitHub'], [S.tableau, 'Tableau Public']].filter(([h]) => real(h)).map(([h, l]) => `<a href="${esc(h)}"${ext(h)}>${l}</a>`).join('')}</div>
-<div><span>Resume</span><a href="${esc(S.resumePdf)}">Download PDF</a></div>`;
+<div><span>Resume</span><a href="${esc(S.resumePdf)}">Download PDF</a></div>${S.phone ? `<div><span>Call</span><a href="tel:+1${esc(S.phone.replace(/\D/g, ''))}">${esc(S.phone)}</a></div>` : ''}`;
   $('foot').textContent = `${S.name}, ${new Date().getFullYear()}`;
 
   // ---------- resume pop-up (name/logo and every Resume link) ----------
