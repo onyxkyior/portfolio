@@ -61,7 +61,7 @@ export default async function handler(req, res) {
     return res.json({ answer: answer.replace(/\s*[—–]\s*/g, ', '), mode: 'ai' });
   } catch (e) {
     if (e instanceof Anthropic.APIError) console.error(`Claude API ${e.status}:`, e.message); else console.error(e.message);
-    const why = e instanceof Anthropic.APIError ? `api_${e.status || 'x'}_${(e.error && e.error.error && e.error.error.type) || ''}` : String(e.message || 'error').slice(0, 40);
+    const why = String(e.message || 'error').replace(/sk-[A-Za-z0-9_-]+/g, '').slice(0, 160);
     return res.json({ answer: fallback(question), mode: 'offline', why });
   }
 }
