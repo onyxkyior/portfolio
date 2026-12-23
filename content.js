@@ -373,9 +373,9 @@ window.SITE = {
       "tools": ["Positioning", "Copywriting", "JavaScript", "Python", "AI pair coding"],
       "problem": "This site and my resume were written for analyst roles. In December 2026 I narrowed my direction to product strategy, product management and innovation. How do you reposition everything without redesigning it or claiming anything that isn't true?",
       "did": "Wrote a detailed brief: the roles I want, the workflow I enjoy, what to emphasize for each project, and hard rules (one page, same design, no invented metrics or methods, no em dashes). Then reviewed every line against it. The hero, status and About now speak to product work. Studio Onyx moved into Experience. The Hegi Match, Pony Funds, AvalonBay, American Airlines, Metro, Violet Stays and Star Care cases gained the opportunity, the product vision and how each was validated, only where there was evidence. The resume was rebuilt around product skills and a Product Portfolio section, still on one page.",
-      "result": "A site and resume that tell one product story. Claims that weren't verified yet stayed out: the new Pony Funds assistant waits until its live answers are tested, and a line about Hegi Match using real files was corrected because it hasn't been approved for real student records.",
+      "result": "A site and resume that tell one product story: how I find a problem, shape a product around it and check it against evidence. Every claim was checked against what actually happened, and anything not yet proven stayed out.",
       "role": "Set the direction, wrote the brief, answered every fact question and approved what went live. Built with AI as my coding partner.",
-      "next": "Add the Pony Funds assistant once its answers are tested, and the four winter certificates once they're finished.",
+      "next": "Keep the site current as new product work ships, and add my winter product management certificates once they're finished.",
       "image": "images/creative/repositioned.jpg",
       "link": "resume.pdf",
       "linkLabel": "See the resume"
