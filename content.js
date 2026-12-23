@@ -151,7 +151,7 @@ window.SITE = {
     {
       "title": "AvalonBay: Who Wants a Better One-Bedroom?",
       "stat": "3,140 renters, 3 segments, 1 plan",
-      "shows": "Customer segmentation, survey analysis, pricing test design",
+      "shows": "New product concept, segmentation, pricing strategy, opportunity sizing",
       "color": "#e9d9b6",
     "category": "Consumer Insights & Marketing",
       "tools": [
@@ -162,6 +162,9 @@ window.SITE = {
         "Product strategy"
       ],
       "problem": "Which one-bedroom renters should AvalonBay target, and what should it build for them? Data: 3,140 renters surveyed on 17 apartment design choices.",
+      "opportunity": "Most renters in the survey wanted more than a standard one-bedroom but valued different upgrades, so one product could serve two groups if it was marketed two ways.",
+      "vision": "Avalon Enhanced Living: one upgraded one-bedroom, priced through a test before it is built at scale.",
+      "validation": "Projected value only, nothing has been built. The $0, $50 and $100 premium test is designed to prove demand before a pilot, and the typing tool was checked on 628 holdout renters it had never seen.",
       "did": "Narrowed 17 design features to the 7 that best separate renters (Cramer's V), compared 2 to 5 segment models, and chose 3 on BIC and stability. Built a 4-question typing tool that places a new renter in a segment.",
       "result": "Three segments: Selective Upgraders (49%), Space Maximizers (32%) and Practical Standard (19%). 81% of renters fall in the two priority segments, so the strategy is one enhanced apartment, Avalon Enhanced Living, marketed two ways: kitchen and storage for Selective Upgraders, the enclosed den and balcony for Space Maximizers. A controlled test of $0, $50 and $100 monthly premiums measures lease conversion, days to lease and concessions. Starting inventory hypothesis: 80% enhanced, 20% standard. At $50 a month and 95% occupancy, every 100 enhanced units add about $57K in annual gross rent, before construction costs. The plan is Validate, Test, then Pilot, each step earning the next. The typing tool was right for 75.8% of 628 holdout renters.",
       "role": "Owned the strategy section (slides 20 to 25: what AvalonBay should build, how to market it, cost and inventory, the Validate, Test, Pilot plan and the executive ask) and built the 4-question renter typing tool. Team of 4.",
@@ -178,7 +181,7 @@ window.SITE = {
       "image": "images/aa-4-recommendation.jpg",
       "gallery": ["images/aa-1-recovery.jpg", "images/aa-2-vs-southwest.jpg", "images/aa-3-2027-capacity.jpg", "images/aa-4-recommendation.jpg"],
       "galleryStyle": "slides",
-      "shows": "Data pipelines, forecasting, competitor benchmarking, dashboards",
+      "shows": "Market intelligence, competitive benchmarking, strategic problem framing, executive dashboards",
       "color": "#c9d7e6",
     "category": "Analytics & Product Innovation",
       "tools": [
@@ -189,6 +192,7 @@ window.SITE = {
         "Competitive intelligence"
       ],
       "problem": "How much capacity will American need at its hubs in 2027, and how does it compare with Southwest on shared routes?",
+      "opportunity": "Where American already outperforms Southwest is where new seats are most likely to fill, so the shared-route comparison points to where to grow first.",
       "did": "Compiled 2019 to 2025 BTS data covering 387 American and 222 Southwest airports. Co-built interactive Tableau dashboards on post-COVID hub recovery, shared-route seat utilization and 2027 capacity needs.",
       "result": "Ten hubs carried 104.6% of 2019 passengers in 2025, but only 6 of 10 were back above 2019. American beat Southwest's load factor on 42 of 46 Dallas shared routes (91.3%), versus 81 of 120 elsewhere. Ten routes need about 2.5M more seats in 2027 to hold an 85% load factor. Recommendation: add 2027 summer capacity on those 10 routes first, led from DFW.",
       "role": "Owned the data end to end. Pulled the BTS data, cleaned it in Alteryx and checked it with AI tools, then shared it so classmates could build their own analyses. Wrote the strategy questions for all 3 dashboards, built the second dashboard, and used Python to merge all 3 dashboards' data into one packaged workbook.",
@@ -221,7 +225,7 @@ window.SITE = {
       "title": "Hegi Match: Internship Matching for SMU",
       "stat": "Live, still improving",
       "graduated": true,
-      "shows": "Product thinking, matching logic, cloud deployment, AI integration",
+      "shows": "Problem discovery, product vision, MVP development, stakeholder approval",
       "color": "#c9d6f0",
     "category": "Analytics & Product Innovation",
       "tools": [
@@ -232,6 +236,9 @@ window.SITE = {
         "GitHub Actions CI/CD"
       ],
       "problem": "Hegi staff place students into internships by hand across several programs, each with its own rules, so matching takes time and good fits get missed.",
+      "opportunity": "Staff were used to the manual process and hadn't flagged it as a problem. Once I described what a matching tool could do, they saw the unmet need right away.",
+      "vision": "One place where staff load a program's rules, jobs and resumes and get a placement plan for the whole cohort, not one student at a time.",
+      "validation": "Shown to Hegi staff and approved by Hegi leadership, then deployed. No usage numbers yet; SMU has not approved it for real student records.",
       "did": "Built an app that reads Hegi's raw files, works out which program they belong to and places students by that program's rules. It compares the job list with a catalog of resumes, uses cohort-wide optimization so the whole group is placed well, and flags positions that look mostly clerical. Anyone can add jobs several ways, so it fits any recruiting process.",
       "result": "Live on Microsoft Azure with automated deploys through GitHub Actions, and approved by Hegi leadership. A public demo runs on made-up students and positions; staff sign in to a separate workspace.",
       "role": "Designed and built it on my own, with AI as my coding partner.",
@@ -242,7 +249,7 @@ window.SITE = {
     },
     {
       "title": "Pony Funds: Scholarship Finder for SMU Students",
-      "shows": "Database design in SQL, data collection, product thinking",
+      "shows": "Product discovery, eligibility filtering, conversational search, data integrity testing",
       "color": "#efc9bf",
     "category": "Analytics & Product Innovation",
       "tools": [
@@ -254,6 +261,7 @@ window.SITE = {
         "UX/UI"
       ],
       "problem": "SMU funding is spread across admissions pages, department emails and other sites, so students can't tell what they qualify for.",
+      "opportunity": "Students don't need more listings, they need to know which ones fit them. Filtering by eligibility answers that directly.",
       "did": "Built a live web app on a 27-table MySQL database (2 views, 5 triggers) holding 64 real SMU funding records and 447 programs. Students filter by class year and program, save and track awards, or drop in a resume to get matches. An Ask the Catalog feature has Claude write one checked, read-only SQL query.",
       "result": "Every listing links to its official source. Missing amounts and deadlines show as \"Not published\" instead of a guess.",
       "role": "Built the entire app on my own with AI-assisted development. The idea came from teammate Raissa Umwali, and we each gathered half the data.",
@@ -664,8 +672,7 @@ window.SITE = {
       points: ["Run client projects end to end: discovery, research, prototypes, feedback rounds, launch, upkeep and handover to the client's team, for 11 clients.",
         "Built brands, websites and campaigns across 7+ industries, and grew a TikTok to 21K followers and 1.6M likes by testing formats."] },
     { role: "Logistics Account Executive", org: "Total Quality Logistics", dates: "2026",
-      points: ["Ranked daily at the top of my cohort on calls, bookings and margin, making 300+ prospecting calls a day.",
-        "Became the go-to broker for booking trucks on high-margin loads, holding a $1,000-per-load margin standard."] },
+      points: ["Ranked daily at the top of my cohort on calls, bookings and margin; go-to broker for high-margin loads ($1,000 standard)."] },
     { role: "Founder & Revenue Manager", org: "Violet Stays", dates: "2025 to 2026",
       points: ["$40.7K in booking value across 2 Airbnb properties in 12 months, with 80% occupancy and a 5-star rating.",
         "Set dynamic pricing, promotions and listing positioning for each unit from booking trends, local events and seasonality."] },
