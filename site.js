@@ -72,7 +72,7 @@ const CAP = '<svg class="cap-ic" viewBox="0 0 24 24" aria-hidden="true"><path d=
     const media = gal ? `<div class="case-media">${gal}</div>` : p.embed ? `<div class="case-media"><iframe src="${esc(p.embed)}?:showVizHome=no&:embed=true" loading="lazy" title="${esc(p.title)}"></iframe></div>`
       : real(p.image) ? `<div class="case-media"><img src="${esc(p.image)}" alt="${esc(p.title)}"></div>` : '';
     open(`<div class="sheet-pad"><div class="sheet-bar"><span class="crumb"><button data-back="${fi}">${esc(S.folders[fi].short || S.folders[fi].name)}</button> / ${esc(p.title)}</span><button class="x">Close</button></div>
-      <h3>${esc(p.title)}${grad(p)}</h3>${real(p.stat) ? `<p class="stat-big">${esc(p.stat)}</p>` : ''}${p.shows ? `<p class="shows-line"><b>Analyst skills shown</b> ${esc(p.shows)}</p>` : ''}<ul class="tags">${p.tools.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
+      <h3>${esc(p.title)}${grad(p)}</h3>${real(p.stat) ? `<p class="stat-big">${esc(p.stat)}</p>` : ''}${p.shows ? `<p class="shows-line"><b>Skills shown</b> ${esc(p.shows)}</p>` : ''}<ul class="tags">${p.tools.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
       ${media}<div class="facts">${facts}</div>${real(p.link) ? `<a class="btn" href="${esc(p.link)}"${ext(p.link)}>${esc(p.linkLabel || 'View project')}</a>` : ''}${real(p.link2) ? ` <a class="btn btn-alt" href="${esc(p.link2)}" target="_blank" rel="noopener">${esc(p.link2Label || 'Read more')}</a>` : ''}</div>`);
   }
   $('folders').addEventListener('click', (e) => {

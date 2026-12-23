@@ -4,9 +4,9 @@
 window.SITE = {
   name: "Jessica Ogwuru",
   firstName: "Jessica",
-  whatIDo: "a marketer training to be an analyst",
+  whatIDo: "a marketer who builds products",
   role: "MS Business Analytics student at SMU Cox",
-  statement: "I start with a marketing question and use data to answer it.",
+  statement: "I find the real problem, prototype a fix, and let the data tell me if it works.",
   timeZone: "America/Chicago",
   // The "I'm probably..." line under your name, for each day. Dallas time, 0 to 24 (8.5 = 8:30 AM, 13.5 = 1:30 PM).
   // Each line: [from, to, what you're probably doing]. Keep it to 2 or 3 words.
@@ -113,8 +113,8 @@ window.SITE = {
       [23, 24, "at the movies"]
     ]
   },
-  intro: "Marketer by instinct, analyst in training. Here's the work, filed neatly for once.",
-  status: "Looking for full-time analyst roles in marketing, insights and strategy from summer 2027. Open to relocating",
+  intro: "Marketer by instinct, product builder by habit. Here's the work, filed neatly for once.",
+  status: "Looking for product strategy, product management and innovation roles from summer 2027. Open to relocating",
   location: "Dallas, TX", // only used for the clock; the site does not say where you live
   email: "jogwuru@smu.edu",
   phone: "708 625-6917",
@@ -645,9 +645,10 @@ window.SITE = {
   // Handwritten note beside the About heading.
   aboutNote: "The person behind the folders, and where I've put in the hours.",
 
-  about: "I'm a creative who's always generating ideas and teaching myself something new. I understand business problems, and I already work with data. I turn a problem into a campaign or feature the data supports, and when one isn't working, I find out why and recommend the fix.",
+  about: "I'm a creative who's always generating ideas and teaching myself something new. I notice when something is slow, confusing or leaving money on the table, and I want to fix it. So I talk to the people stuck with the problem, sketch what better looks like, build a working version and test it against real data. Hegi Match started that way, and so did most of what's in these folders.",
 
   skills: {
+    "Product": ["Product discovery", "Requirements gathering", "Prototyping", "MVP development", "Product validation", "Market intelligence", "Pricing tests"],
     "Analytics": ["SQL", "Python", "R", "Tableau", "Power BI", "Alteryx", "Advanced Excel", "Access", "Qualtrics", "Google Analytics"],
     "AI & automation": ["Multi-agent systems (My Brain routes work across Gemini, Claude and OpenAI)", "AI agents and automation workflows", "AI apps on the Gemini API (the Ask about Jessica chat)", "AI matching (Hegi Match)", "semantic search with embeddings", "training and running models on my own GPU", "AI-checked data pipelines (Alteryx)"],
     "Build": ["Microsoft Azure", "GitHub Actions (CI/CD)", "Vercel", "FastAPI", "Streamlit", "MySQL", "JavaScript", "HTML/CSS", "Salesforce", "HubSpot"],
@@ -659,6 +660,9 @@ window.SITE = {
       points: ["Coordinate the IMPACT, ACCESS and Engage Dallas internships, from applications to placement prep, for 31 roles at 25 sites.",
         "Built Hegi Match, an AI app that matches resumes to jobs any user can add several ways, aligning internship recruitment.",
         "Build Qualtrics surveys and turn 12Twenty and Canvas data into student engagement reports for program leadership."] },
+    { role: "Founder & Freelance Creative Strategist", org: "Studio Onyx", dates: "2022 to now",
+      points: ["Lead client discovery and requirements, then prototype brands, websites and campaigns for 11 clients in 7+ industries.",
+        "Present concepts and refine them with client feedback; grew a TikTok to 21K followers and 1.6M likes by testing formats."] },
     { role: "Logistics Account Executive", org: "Total Quality Logistics", dates: "2026",
       points: ["Ranked daily at the top of my cohort on calls, bookings and margin, making 300+ prospecting calls a day.",
         "Became the go-to broker for booking trucks on high-margin loads, holding a $1,000-per-load margin standard."] },
@@ -666,10 +670,10 @@ window.SITE = {
       points: ["$40.7K in booking value across 2 Airbnb properties in 12 months, with 80% occupancy and a 5-star rating.",
         "Set dynamic pricing, promotions and listing positioning for each unit from booking trends, local events and seasonality."] },
     { role: "Founder & Executive Director", org: "Star Care Solutions", dates: "2025 to 2026",
-      points: ["Managed caregiver recruitment (80 screened, 15 shortlisted, 5 hired), licensing, payroll and client intake.",
+      points: ["Built the home care operating model: caregiver recruitment (80 screened, 5 hired), licensing, payroll and client intake.",
         "Secured 9 referral contracts through outreach to 30 healthcare facilities, backed by 3 targeted flyers and an intake website."] },
     { role: "Marketing Systems Lead", org: "Metro Cable & Wireless", dates: "2024 to 2025",
-      points: ["Moved phone-based sales online with a WordPress/WooCommerce store and an Excel customer database I built and ran.",
+      points: ["Led the move from phone sales to a WordPress/WooCommerce store and built the Excel database for ~15,000 customers.",
         "Digitized 100+ products with Canva and JavaScript, driving $13.1K in online sales, and automated email with MailPoet and HubSpot."] }
   ],
 

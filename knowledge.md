@@ -5,8 +5,8 @@ The chat answers ONLY from this file. Add a line here and the chat knows it.
 
 ## Basics
 - Name: Jessica Ogwuru. Currently in Dallas, TX, and open to relocating anywhere for the right role.
-- Where Jessica is now: MS Business Analytics student at SMU Cox (May 2027) and Graduate Assistant, Internship Programs & Data Analytics, at the Hegi Career Center. Jessica has not held an analyst job title yet; the projects on this site are how Jessica is building analyst experience.
-- Looking for: full-time marketing, market research and consumer insights analyst roles starting summer 2027 (Marketing Analyst, Market Research Analyst, Digital Marketing Analyst first). Also a good fit for campaign performance, CRM, customer insights, commercial, business, revenue and e-commerce analyst roles, and product marketing or rotational graduate programs.
+- Where Jessica is now: MS Business Analytics student at SMU Cox (May 2027) and Graduate Assistant, Internship Programs & Data Analytics, at the Hegi Career Center. Jessica has never held an analyst or product manager job title; the products on this site (Hegi Match, Pony Funds, class projects) are how Jessica builds product experience.
+- Looking for: product strategy, product management and product innovation roles starting summer 2027: APM and rotational product programs, Product Manager I, Product Strategy Analyst or Associate, Product Innovation, New Product Development, Product Owner, and digital product or innovation consulting. Not looking for sales, campaign execution, project coordination or engineering roles.
 - What Jessica does best: takes a business problem and answers it with a data-backed campaign or feature, and digs into underperforming campaigns or features to find out why and recommend changes. A creative who generates ideas, learns in free time, understands business problems, and already understands data.
 - Why marketing analytics: a marketing degree and years of hands-on marketing work, plus graduate training in analytics. Jessica wants to answer marketing questions with data.
 - Pronouns: she, he and they. Refer to Jessica by name.
