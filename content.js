@@ -257,17 +257,36 @@ window.SITE = {
         "Streamlit",
         "MySQL",
         "SQL",
-        "Claude API",
+        "Gemini API",
         "UX/UI"
       ],
       "problem": "SMU funding is spread across admissions pages, department emails and other sites, so students can't tell what they qualify for.",
       "opportunity": "Students don't need more listings, they need to know which ones fit them. Filtering by eligibility answers that directly.",
-      "did": "Built a live web app on a 27-table MySQL database (2 views, 5 triggers) holding 64 real SMU funding records and 447 programs. Students filter by class year and program, save and track awards, or drop in a resume to get matches. An Ask the Catalog feature has Claude write one checked, read-only SQL query.",
+      "did": "Built a live web app on a 27-table MySQL database (2 views, 5 triggers) holding 64 real SMU funding records and 447 programs. Students filter by class year and program, save and track awards, or drop in a resume to get matches. An Ask the Catalog feature has Gemini write one checked, read-only SQL query.",
       "result": "Every listing links to its official source. Missing amounts and deadlines show as \"Not published\" instead of a guess.",
       "role": "Built the entire app on my own with AI-assisted development. The idea came from teammate Raissa Umwali, and we each gathered half the data.",
       "image": "images/pony-funds.jpg",
       "link": "https://ponyfunds-smu.streamlit.app/",
       "linkLabel": "Open the live app",
+      "embed": ""
+    },
+    {
+      "title": "Pony Funds RAG: AI Answers With Sources",
+      "stat": "Right passage found for 38 of 40 questions, up from 25",
+      "shows": "RAG (retrieval-augmented generation), semantic search, testing and improving AI",
+      "color": "#efc9bf",
+      "category": "Analytics & Product Innovation",
+      "tools": ["RAG", "Semantic search", "ChromaDB", "Gemini API", "Python", "MySQL"],
+      "problem": "How do you let students ask an AI about scholarships without it making up an award, a deadline or a GPA rule?",
+      "did": "Built the AI side of Pony Funds so it looks things up before it answers. SQL finds the awards that fit the student, semantic search in ChromaDB finds the closest passages in meaning from 8 funding guides, and Gemini is told to explain using only those, with a label pointing to each source. It goes past a basic chatbot: it handles follow-up questions, matches a dropped-in resume without saving it, and still returns the awards and links if the AI is down.",
+      "result": "The first version matched words, and testing showed the limit: \"Can I reuse the same personal statement everywhere?\" missed the guide's own passage on essays. After the move to semantic search, the right passage was in the top 3 for 38 of 40 test questions, up from 25.",
+      "role": "Built the app on my own with AI-assisted development. The idea for Pony Funds came from teammate Raissa Umwali, and we each gathered half the data.",
+      "next": "Testing with real student questions, and grading the written answers, not only the lookup.",
+      "image": "images/pony-funds-rag.jpg",
+      "link": "https://ponyfunds-smu.streamlit.app/",
+      "linkLabel": "Open the live app",
+      "link2": "files/Pony-Funds-RAG-Case-Study-Jessica-Ogwuru.pdf",
+      "link2Label": "Read the 1-page case study",
       "embed": ""
     },
     {
@@ -679,7 +698,7 @@ window.SITE = {
   skills: {
     "Product": ["Product discovery", "Requirements gathering", "Prototyping", "MVP development", "Product validation", "Market intelligence", "Pricing tests"],
     "Analytics": ["SQL", "Python", "R", "Tableau", "Power BI", "Alteryx", "Advanced Excel", "Access", "Qualtrics", "Google Analytics"],
-    "AI & automation": ["Multi-agent systems (My Brain routes work across Gemini, Claude and OpenAI)", "AI agents and automation workflows", "AI apps on the Gemini API (the Ask about Jessica chat)", "AI matching (Hegi Match)", "semantic search with embeddings", "training and running models on my own GPU", "AI-checked data pipelines (Alteryx)"],
+    "AI & automation": ["RAG with semantic search and labeled sources (Pony Funds)", "Multi-agent systems (My Brain routes work across Gemini, Claude and OpenAI)", "AI agents and automation workflows", "AI apps on the Gemini API (the Ask about Jessica chat)", "AI matching (Hegi Match)", "semantic search with embeddings", "training and running models on my own GPU", "AI-checked data pipelines (Alteryx)"],
     "Build": ["Microsoft Azure", "GitHub Actions (CI/CD)", "Vercel", "FastAPI", "Streamlit", "MySQL", "JavaScript", "HTML/CSS", "Salesforce", "HubSpot"],
     "Design": ["Figma", "Canva", "UX/UI", "Web design", "PowerPoint", "Visio", "WordPress", "Shopify"]
   },
