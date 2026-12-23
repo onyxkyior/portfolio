@@ -4,9 +4,9 @@
 window.SITE = {
   name: "Jessica Ogwuru",
   firstName: "Jessica",
-  whatIDo: "a marketer training to be an analyst",
+  whatIDo: "a marketer who builds products",
   role: "MS Business Analytics student at SMU Cox",
-  statement: "I start with a marketing question and use data to answer it.",
+  statement: "I find the real problem, prototype a fix, and let the data tell me if it works.",
   timeZone: "America/Chicago",
   // The "I'm probably..." line under your name, for each day. Dallas time, 0 to 24 (8.5 = 8:30 AM, 13.5 = 1:30 PM).
   // Each line: [from, to, what you're probably doing]. Keep it to 2 or 3 words.
@@ -113,8 +113,8 @@ window.SITE = {
       [23, 24, "at the movies"]
     ]
   },
-  intro: "Marketer by instinct, analyst in training. Here's the work, filed neatly for once.",
-  status: "Looking for full-time analyst roles in marketing, insights and strategy from summer 2027. Open to relocating",
+  intro: "Marketer by instinct, product builder by habit. Here's the work, filed neatly for once.",
+  status: "Looking for product strategy, product management and innovation roles from summer 2027. Open to relocating",
   location: "Dallas, TX", // only used for the clock; the site does not say where you live
   email: "jogwuru@smu.edu",
   phone: "708 625-6917",
@@ -151,7 +151,7 @@ window.SITE = {
     {
       "title": "AvalonBay: Who Wants a Better One-Bedroom?",
       "stat": "3,140 renters, 3 segments, 1 plan",
-      "shows": "Customer segmentation, survey analysis, pricing test design",
+      "shows": "New product concept, segmentation, pricing strategy, opportunity sizing",
       "color": "#e9d9b6",
     "category": "Consumer Insights & Marketing",
       "tools": [
@@ -162,6 +162,9 @@ window.SITE = {
         "Product strategy"
       ],
       "problem": "Which one-bedroom renters should AvalonBay target, and what should it build for them? Data: 3,140 renters surveyed on 17 apartment design choices.",
+      "opportunity": "Most renters in the survey wanted more than a standard one-bedroom but valued different upgrades, so one product could serve two groups if it was marketed two ways.",
+      "vision": "Avalon Enhanced Living: one upgraded one-bedroom, priced through a test before it is built at scale.",
+      "validation": "Projected value only, nothing has been built. The $0, $50 and $100 premium test is designed to prove demand before a pilot, and the typing tool was checked on 628 holdout renters it had never seen.",
       "did": "Narrowed 17 design features to the 7 that best separate renters (Cramer's V), compared 2 to 5 segment models, and chose 3 on BIC and stability. Built a 4-question typing tool that places a new renter in a segment.",
       "result": "Three segments: Selective Upgraders (49%), Space Maximizers (32%) and Practical Standard (19%). 81% of renters fall in the two priority segments, so the strategy is one enhanced apartment, Avalon Enhanced Living, marketed two ways: kitchen and storage for Selective Upgraders, the enclosed den and balcony for Space Maximizers. A controlled test of $0, $50 and $100 monthly premiums measures lease conversion, days to lease and concessions. Starting inventory hypothesis: 80% enhanced, 20% standard. At $50 a month and 95% occupancy, every 100 enhanced units add about $57K in annual gross rent, before construction costs. The plan is Validate, Test, then Pilot, each step earning the next. The typing tool was right for 75.8% of 628 holdout renters.",
       "role": "Owned the strategy section (slides 20 to 25: what AvalonBay should build, how to market it, cost and inventory, the Validate, Test, Pilot plan and the executive ask) and built the 4-question renter typing tool. Team of 4.",
@@ -178,7 +181,7 @@ window.SITE = {
       "image": "images/aa-4-recommendation.jpg",
       "gallery": ["images/aa-1-recovery.jpg", "images/aa-2-vs-southwest.jpg", "images/aa-3-2027-capacity.jpg", "images/aa-4-recommendation.jpg"],
       "galleryStyle": "slides",
-      "shows": "Data pipelines, forecasting, competitor benchmarking, dashboards",
+      "shows": "Market intelligence, competitive benchmarking, strategic problem framing, executive dashboards",
       "color": "#c9d7e6",
     "category": "Analytics & Product Innovation",
       "tools": [
@@ -189,6 +192,7 @@ window.SITE = {
         "Competitive intelligence"
       ],
       "problem": "How much capacity will American need at its hubs in 2027, and how does it compare with Southwest on shared routes?",
+      "opportunity": "Where American already outperforms Southwest is where new seats are most likely to fill, so the shared-route comparison points to where to grow first.",
       "did": "Compiled 2019 to 2025 BTS data covering 387 American and 222 Southwest airports. Co-built interactive Tableau dashboards on post-COVID hub recovery, shared-route seat utilization and 2027 capacity needs.",
       "result": "Ten hubs carried 104.6% of 2019 passengers in 2025, but only 6 of 10 were back above 2019. American beat Southwest's load factor on 42 of 46 Dallas shared routes (91.3%), versus 81 of 120 elsewhere. Ten routes need about 2.5M more seats in 2027 to hold an 85% load factor. Recommendation: add 2027 summer capacity on those 10 routes first, led from DFW.",
       "role": "Owned the data end to end. Pulled the BTS data, cleaned it in Alteryx and checked it with AI tools, then shared it so classmates could build their own analyses. Wrote the strategy questions for all 3 dashboards, built the second dashboard, and used Python to merge all 3 dashboards' data into one packaged workbook.",
@@ -221,7 +225,7 @@ window.SITE = {
       "title": "Hegi Match: Internship Matching for SMU",
       "stat": "Live, still improving",
       "graduated": true,
-      "shows": "Product thinking, matching logic, cloud deployment, AI integration",
+      "shows": "Problem discovery, product vision, MVP development, stakeholder approval",
       "color": "#c9d6f0",
     "category": "Analytics & Product Innovation",
       "tools": [
@@ -232,8 +236,11 @@ window.SITE = {
         "GitHub Actions CI/CD"
       ],
       "problem": "Hegi staff place students into internships by hand across several programs, each with its own rules, so matching takes time and good fits get missed.",
+      "opportunity": "Staff were used to the manual process and hadn't flagged it as a problem. Once I described what a matching tool could do, they saw the unmet need right away.",
+      "vision": "One place where staff load a program's rules, jobs and resumes and get a placement plan for the whole cohort, not one student at a time.",
+      "validation": "Shown to Hegi staff and approved by Hegi leadership, then deployed. No usage numbers yet; SMU has not approved it for real student records.",
       "did": "Built an app that reads Hegi's raw files, works out which program they belong to and places students by that program's rules. It compares the job list with a catalog of resumes, uses cohort-wide optimization so the whole group is placed well, and flags positions that look mostly clerical. Anyone can add jobs several ways, so it fits any recruiting process.",
-      "result": "Live on Microsoft Azure with automated deploys through GitHub Actions, and approved by Hegi leadership. A public demo runs on made-up students and positions; staff sign in to use real files.",
+      "result": "Live on Microsoft Azure with automated deploys through GitHub Actions, and approved by Hegi leadership. A public demo runs on made-up students and positions; staff sign in to a separate workspace.",
       "role": "Designed and built it on my own, with AI as my coding partner.",
       "image": "images/hegi-match-live.jpg",
       "link": "https://hegimatch-smu.northcentralus.cloudapp.azure.com/",
@@ -242,7 +249,7 @@ window.SITE = {
     },
     {
       "title": "Pony Funds: Scholarship Finder for SMU Students",
-      "shows": "Database design in SQL, data collection, product thinking",
+      "shows": "Product discovery, eligibility filtering, conversational search, data integrity testing",
       "color": "#efc9bf",
     "category": "Analytics & Product Innovation",
       "tools": [
@@ -254,6 +261,7 @@ window.SITE = {
         "UX/UI"
       ],
       "problem": "SMU funding is spread across admissions pages, department emails and other sites, so students can't tell what they qualify for.",
+      "opportunity": "Students don't need more listings, they need to know which ones fit them. Filtering by eligibility answers that directly.",
       "did": "Built a live web app on a 27-table MySQL database (2 views, 5 triggers) holding 64 real SMU funding records and 447 programs. Students filter by class year and program, save and track awards, or drop in a resume to get matches. An Ask the Catalog feature has Claude write one checked, read-only SQL query.",
       "result": "Every listing links to its official source. Missing amounts and deadlines show as \"Not published\" instead of a guess.",
       "role": "Built the entire app on my own with AI-assisted development. The idea came from teammate Raissa Umwali, and we each gathered half the data.",
@@ -645,9 +653,10 @@ window.SITE = {
   // Handwritten note beside the About heading.
   aboutNote: "The person behind the folders, and where I've put in the hours.",
 
-  about: "I'm a creative who's always generating ideas and teaching myself something new. I understand business problems, and I already work with data. I turn a problem into a campaign or feature the data supports, and when one isn't working, I find out why and recommend the fix.",
+  about: "I'm a creative who's always generating ideas and teaching myself something new. I notice when something is slow, confusing or leaving money on the table, and I want to fix it. So I talk to the people stuck with the problem, sketch what better looks like, build a working version and test it against real data. Hegi Match started that way, and so did most of what's in these folders.",
 
   skills: {
+    "Product": ["Product discovery", "Requirements gathering", "Prototyping", "MVP development", "Product validation", "Market intelligence", "Pricing tests"],
     "Analytics": ["SQL", "Python", "R", "Tableau", "Power BI", "Alteryx", "Advanced Excel", "Access", "Qualtrics", "Google Analytics"],
     "AI & automation": ["Multi-agent systems (My Brain routes work across Gemini, Claude and OpenAI)", "AI agents and automation workflows", "AI apps on the Gemini API (the Ask about Jessica chat)", "AI matching (Hegi Match)", "semantic search with embeddings", "training and running models on my own GPU", "AI-checked data pipelines (Alteryx)"],
     "Build": ["Microsoft Azure", "GitHub Actions (CI/CD)", "Vercel", "FastAPI", "Streamlit", "MySQL", "JavaScript", "HTML/CSS", "Salesforce", "HubSpot"],
@@ -659,17 +668,19 @@ window.SITE = {
       points: ["Coordinate the IMPACT, ACCESS and Engage Dallas internships, from applications to placement prep, for 31 roles at 25 sites.",
         "Built Hegi Match, an AI app that matches resumes to jobs any user can add several ways, aligning internship recruitment.",
         "Build Qualtrics surveys and turn 12Twenty and Canvas data into student engagement reports for program leadership."] },
+    { role: "Founder & Freelance Creative Strategist", org: "Studio Onyx", dates: "2022 to now",
+      points: ["Run client projects end to end: discovery, research, prototypes, feedback rounds, launch, upkeep and handover to the client's team, for 11 clients.",
+        "Built brands, websites and campaigns across 7+ industries, and grew a TikTok to 21K followers and 1.6M likes by testing formats."] },
     { role: "Logistics Account Executive", org: "Total Quality Logistics", dates: "2026",
-      points: ["Ranked daily at the top of my cohort on calls, bookings and margin, making 300+ prospecting calls a day.",
-        "Became the go-to broker for booking trucks on high-margin loads, holding a $1,000-per-load margin standard."] },
+      points: ["Ranked daily at the top of my cohort on calls, bookings and margin; go-to broker for high-margin loads ($1,000 standard)."] },
     { role: "Founder & Revenue Manager", org: "Violet Stays", dates: "2025 to 2026",
       points: ["$40.7K in booking value across 2 Airbnb properties in 12 months, with 80% occupancy and a 5-star rating.",
         "Set dynamic pricing, promotions and listing positioning for each unit from booking trends, local events and seasonality."] },
     { role: "Founder & Executive Director", org: "Star Care Solutions", dates: "2025 to 2026",
-      points: ["Managed caregiver recruitment (80 screened, 15 shortlisted, 5 hired), licensing, payroll and client intake.",
+      points: ["Built the home care operating model: caregiver recruitment (80 screened, 5 hired), licensing, payroll and client intake.",
         "Secured 9 referral contracts through outreach to 30 healthcare facilities, backed by 3 targeted flyers and an intake website."] },
     { role: "Marketing Systems Lead", org: "Metro Cable & Wireless", dates: "2024 to 2025",
-      points: ["Moved phone-based sales online with a WordPress/WooCommerce store and an Excel customer database I built and ran.",
+      points: ["Led the move from phone sales to a WordPress/WooCommerce store and built the Excel database for ~15,000 customers.",
         "Digitized 100+ products with Canva and JavaScript, driving $13.1K in online sales, and automated email with MailPoet and HubSpot."] }
   ],
 
