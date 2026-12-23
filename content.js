@@ -233,7 +233,7 @@ window.SITE = {
       ],
       "problem": "Hegi staff place students into internships by hand across several programs, each with its own rules, so matching takes time and good fits get missed.",
       "did": "Built an app that reads Hegi's raw files, works out which program they belong to and places students by that program's rules. It compares the job list with a catalog of resumes, uses cohort-wide optimization so the whole group is placed well, and flags positions that look mostly clerical. Anyone can add jobs several ways, so it fits any recruiting process.",
-      "result": "Live on Microsoft Azure with automated deploys through GitHub Actions, and approved by Hegi leadership. A public demo runs on made-up students and positions; staff sign in to use real files.",
+      "result": "Live on Microsoft Azure with automated deploys through GitHub Actions, and approved by Hegi leadership. A public demo runs on made-up students and positions; staff sign in to a separate workspace.",
       "role": "Designed and built it on my own, with AI as my coding partner.",
       "image": "images/hegi-match-live.jpg",
       "link": "https://hegimatch-smu.northcentralus.cloudapp.azure.com/",
